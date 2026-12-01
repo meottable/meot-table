@@ -47,6 +47,7 @@ function render(left,confirmed,updatedAt){
   var label=p.m+'월 시그니처 제작 '+(closed?'마감':'남은 자리 '+left+'팀')+', '+p.m+'월 말일까지';
 
   var hidden=false;try{hidden=sessionStorage.getItem(KEY)==='1'}catch(e){}
+  if(document.querySelector('[data-meot-event-strip]'))hidden=true; // 이벤트 띠가 떠 있으면 위쪽 띠는 하나만 (등급표 위 카드는 계속 표시)
   if(!hidden){
     var s=document.createElement('div');s.id='meotSlotsStrip';s.className='meotSlots';s.setAttribute('role','region');s.setAttribute('aria-label',label);
     s.innerHTML='<div class="ms-in"><span class="ms-title"><span class="ms-long">시그니처 등급 </span>'+p.m+'월 10팀 한정</span><span>'+count+'</span>'+(closed?'':clock)+'<button type="button" class="ms-go">'+(closed?(p.m%12+1)+'월 예약 문의 →':'자리 문의 →')+'</button></div><button type="button" class="ms-x" aria-label="안내 닫기">×</button>';
