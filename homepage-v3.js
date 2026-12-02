@@ -108,8 +108,8 @@
  const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
  function tableUnitPrice(grade,width,depth){
   if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>800)return null;
-  // 1700 mm uses the 1600 price by the owner's confirmed pricing rule.
-  return sizePrices[grade][width<=1200?0:(width<=1600||width===1700)?1:2];
+  // 가격표 기준: 1200 이하 / 1201~1799 / 1800 이상. 세로 801 이상은 별도 단가라 상담 때 안내.
+  return sizePrices[grade][width<=1200?0:width<=1799?1:2];
  }
  function renderSizePrices(){
   qa('#quote-size option[data-size-label]').forEach(option=>{
@@ -136,7 +136,7 @@
   const c=config();
   qa('[data-grade]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.grade===state.grade)));
   q('#total').textContent=c.total===null?'맞춤 견적 안내':won(c.total);
-  q('#estimate-breakdown').textContent=c.total===null?'규격과 제작 사양을 확인해 금액을 안내합니다.':'공급가 '+won(c.supply)+' + 부가세 '+won(c.total-c.supply);
+  q('#estimate-breakdown').textContent=c.total===null?((q('#quote-size').value==='custom'&&Number(q('#quote-depth').value)>800)?'세로 800 mm를 넘는 테이블은 별도 단가로 바로 안내해 드려요. 이 구성으로 상담을 눌러 주세요.':'규격과 제작 사양을 확인해 금액을 안내합니다.'):'공급가 '+won(c.supply)+' + 부가세 '+won(c.total-c.supply);
   q('#qty-minus').disabled=state.quantity<=1;q('#qty-plus').disabled=state.quantity>=999;
   q('#quote-custom').hidden=q('#quote-size').value!=='custom';
   q('#quote-chair-quantity-label').hidden=!q('#estimate-chair').checked;
