@@ -178,7 +178,7 @@
     <li><span>사양 확정 (크기·수량·상판·타공)</span><b id="v2-d1"></b></li>
     <li><span>공장 제작 시작</span><b id="v2-d2"></b></li>
     <li><span>출고 · 납품</span><b id="v2-d3"></b></li>
-   </ol><a class="v2-btn gold" style="margin-top:18px" href="https://pf.kakao.com/_BZeSX/chat">이 일정으로 상담하기 →</a><p class="note">사양 확정 3~5일, 제작·배송 2~3주 기준 예상 일정입니다. 수량·옵션·지역에 따라 달라질 수 있어 상담 때 확정해 드려요.</p></div>
+   </ol><a class="v2-btn gold" style="margin-top:18px" href="https://pf.kakao.com/_BZeSX/chat">이 일정으로 상담하기 →</a><p class="note">사양 확정 후 제작·배송 7~10일 기준 예상 일정입니다(납품은 오픈 2일 전 여유 기준). 수량·옵션·지역에 따라 달라질 수 있어 상담 때 확정해 드려요.</p></div>
   </div>
   <figure><img src="/images/hero-rotation/video-02.webp" alt="공장에서 상판을 확인하는 모습(연출 이미지)" loading="lazy"></figure>
  </div>
@@ -226,9 +226,9 @@
 <script>
 (function(){var H=document.querySelector('.v2-hero');function tp(){H.style.setProperty('--v2top',(H.getBoundingClientRect().top+scrollY)+'px')}tp();addEventListener('resize',tp);addEventListener('load',tp);[300,800,1600,3000].forEach(function(m){setTimeout(tp,m)});document.addEventListener('click',function(){setTimeout(tp,350)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.v2-sec h2,.v2-sec p.sub,.v2-card,.v2-pains article,.v2-stat,.v2-revs article,.v2-strip figure').forEach(function(el){el.classList.add('rv');io.observe(el)});})();
-(function(){var i=document.getElementById('v2-open');if(!i)return;var t=new Date();t.setDate(t.getDate()+30);i.value=t.toISOString().slice(0,10);
+(function(){var i=document.getElementById('v2-open');if(!i)return;var t=new Date();t.setDate(t.getDate()+21);i.value=t.toISOString().slice(0,10);
 function f(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
-function r(){var v=i.value;if(!v)return;var o=new Date(v+'T00:00:00');var a=new Date(o),b=new Date(o),c=new Date(o);a.setDate(a.getDate()-28);b.setDate(b.getDate()-23);c.setDate(c.getDate()-3);
+function r(){var v=i.value;if(!v)return;var o=new Date(v+'T00:00:00');var a=new Date(o),b=new Date(o),c=new Date(o);a.setDate(a.getDate()-12);b.setDate(b.getDate()-11);c.setDate(c.getDate()-2);
 document.getElementById('v2-d1').textContent=f(a)+'까지';document.getElementById('v2-d2').textContent=f(b)+'쯤';document.getElementById('v2-d3').textContent=f(c)+'쯤';document.getElementById('v2-plan').classList.add('on');var n=new Date();n.setHours(0,0,0,0);var dd=Math.round((o-n)/864e5);document.getElementById('v2-dday').textContent=dd>=0?'오픈까지 D-'+dd:'';if(a<n)document.getElementById('v2-d1').textContent='지금 바로 상담'}
 i.addEventListener('change',r);r()})();
 </script>
