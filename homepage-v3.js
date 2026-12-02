@@ -107,9 +107,9 @@
  });
  const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
  function tableUnitPrice(grade,width,depth){
-  if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>800)return null;
-  // 1700 mm uses the 1600 price by the owner's confirmed pricing rule.
-  return sizePrices[grade][width<=1200?0:(width<=1600||width===1700)?1:2];
+  if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>900)return null;
+  // 가격표 기준: 1200 이하 / 1201~1799 / 1800 이상. 세로 801~900은 세로 800 단가로 안내하고 상담 때 확정.
+  return sizePrices[grade][width<=1200?0:width<=1799?1:2];
  }
  function renderSizePrices(){
   qa('#quote-size option[data-size-label]').forEach(option=>{
@@ -124,7 +124,7 @@
   const valid=Number.isInteger(qty)&&qty>=1&&qty<=999;
   const supply=unit!==null&&valid?unit*qty:null;
   return {top:state.top||'상담 후 결정',chair:q('#estimate-chair').checked?(state.chair||'상담 후 결정'):'미포함',chairQty:q('#quote-chair-quantity').value,
-   size:size==='custom'?(q('#quote-width').value||'미정')+'×'+(q('#quote-depth').value||'미정'):size==='undecided'?'상담 후 결정':(q('#quote-size').selectedOptions[0].dataset.sizeLabel+' / 세로 800 mm 이하'),
+   size:size==='custom'?(q('#quote-width').value||'미정')+'×'+(q('#quote-depth').value||'미정'):size==='undecided'?'상담 후 결정':(q('#quote-size').selectedOptions[0].dataset.sizeLabel+' / 세로 900 mm 이하'),
    qty,cutlery:q('#estimate-cutlery').selectedOptions[0].textContent,delivery:q('#quote-delivery').value||'상담 후 결정',supply,total:supply===null?null:Math.round(supply*1.1)};
  }
  function saveConfiguration(){

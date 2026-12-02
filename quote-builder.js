@@ -8,7 +8,7 @@
  const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
  const P={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
  const GN={basic:'스탠다드',middle:'프로',premium:'시그니처'};
- const SIZES=['1200×800','1600×800','1800×800'],SN=['가로 1200 이하','가로 1600 이하','가로 1800 이상'];
+ const SIZES=['1200×800','1600×800','1800×800'],SN=['가로 1200 이하','가로 1201~1799','가로 1800 이상'];
  const won=n=>n.toLocaleString('ko-KR')+'원';
  const cardName=el=>(el.querySelector('h3,strong')?.textContent||el.querySelector('img')?.alt||'').trim();
  const cardImg=el=>{const im=el.querySelector('img');return im?(im.currentSrc||im.getAttribute('src')):'';};
@@ -45,7 +45,7 @@
    <label class="qb-opt"><input type="radio" name="qb-grade" value="middle"><span><span class="n">프로<i>BEST</i></span><span class="s">압착 190℃ · 가압력 200톤</span></span><span class="p">89,000<small>원부터</small></span></label>
    <label class="qb-opt"><input type="radio" name="qb-grade" value="premium"><span><span class="n">시그니처</span><span class="s">압착 200℃ · 가압력 400톤 · 월 10팀 한정</span></span><span class="p">129,000<small>원부터</small></span></label>
   </div><p class="qb-pick" style="margin-top:10px">온도와 가압력은 제조 공정 설정값입니다. 사용 가능 온도나 수명을 뜻하지 않습니다.</p></div>
-  <div class="qb-step"><h3>규격과 수량 <em>세로 800mm 이하</em></h3><div class="qb-opts">
+  <div class="qb-step"><h3>규격과 수량 <em>세로 900mm까지</em></h3><div class="qb-opts">
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
   </div><div class="qb-qty" role="group" aria-label="테이블 수량"><button type="button" data-qb="minus" aria-label="수량 줄이기">−</button><output data-qb="qty" aria-live="polite"></output><button type="button" data-qb="plus" aria-label="수량 늘리기">+</button></div></div>
   <div class="qb-step"><h3>의자 <em>선택 · 금액은 별도 견적</em></h3><p class="qb-pick">선택: <b data-qb="pickChair"></b></p><div class="qb-rail" data-qb="chairs"></div></div>
