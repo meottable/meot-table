@@ -69,10 +69,10 @@
 <style>
 .v2{--ink:#14110d;--gold:#c9a45c;--cream:#f6f1e7}
 .v2 *{box-sizing:border-box}
-.v2-hero{position:relative;height:calc(100svh - var(--v2top,150px));min-height:540px;max-height:860px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#111}
-.v2-hero video,.v2-hero img.v2-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}.v2-hero video{transform:scale(1.18);transform-origin:50% 80%}
+.v2-hero{position:relative;min-height:calc(100svh - var(--v2top,150px));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#111}
+.v2-hero video,.v2-hero img.v2-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
 .v2-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.92) 100%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 65%)}
-.v2-hero .in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 22px 64px;width:100%}
+.v2-hero .in{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:40px 22px;width:100%}.v2-hero{align-items:center}.v2-hgrid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}.v2-hero img.v2-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45);opacity:1}.v2-vcard{position:relative;height:min(calc(100svh - var(--v2top,150px) - 80px),700px);min-height:440px;aspect-ratio:512/910;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);background:#000}.v2-vcard video{position:static!important;display:block;width:100%;height:100%;object-fit:contain!important;opacity:1!important;transform:none}
 .v2-eyebrow{display:inline-block;padding:6px 12px;border:1px solid rgba(201,164,92,.55);border-radius:99px;background:rgba(0,0,0,.25);font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:14px}
 .v2-hero h1{text-shadow:0 2px 24px rgba(0,0,0,.35);font-size:clamp(30px,5.4vw,58px);line-height:1.28;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
 .v2-hero h1 em{font-style:normal;color:var(--gold)}
@@ -132,7 +132,7 @@
 .v2-cta .v2-btn.dark{background:#1f3d2e;color:#fff}
 .v2-cta .v2-btn.ghost{border:1px solid #1f3d2e;color:#1f3d2e}
 @media(max-width:760px){
- .v2-hero .in{padding-bottom:28px}.v2-meta{gap:6px;margin-bottom:18px}.v2-meta span{padding:6px 10px;font-size:12px}.v2-hero p.lead{font-size:15px;margin-bottom:18px}
+ .v2-hero .in{padding:30px 18px 34px}.v2-hgrid{grid-template-columns:1fr;gap:26px}.v2-vcard{height:auto;min-height:0;width:min(82vw,340px);justify-self:center}.v2-meta{gap:6px;margin-bottom:18px}.v2-meta span{padding:6px 10px;font-size:12px}.v2-hero p.lead{font-size:15px;margin-bottom:18px}
  .v2-sec{padding:60px 18px}
  .v2-date .in{grid-template-columns:1fr}.v2-date figure{display:none}
  .v2-pains{grid-template-columns:1fr}
@@ -145,14 +145,17 @@
 </style>
 <div class="v2">
 <section class="v2-hero" aria-labelledby="main-title">
- <video class="v2-poster" autoplay muted loop playsinline poster="/images/process/02-pressing.webp" preload="metadata"><source src="/videos/factory-film-20261019.mp4" type="video/mp4"></video>
- <div class="in">
+ <img class="v2-bg" src="/images/process/02-pressing.webp" alt="" aria-hidden="true">
+ <div class="in"><div class="v2-hgrid">
+  <div class="v2-htxt">
   <div class="v2-eyebrow">김해 직영 공장 · 업소용 테이블 맞춤 제작</div>
   <h1 id="main-title">오픈은 다가오는데,<br><em>테이블</em> 아직 못 정하셨죠?</h1>
   <p class="lead">매장 사진 한 장이면 충분합니다. 크기·수량·불판 타공부터 납품일까지, 공장에서 직접 맞춰 만듭니다.</p>
   <div class="v2-meta"><span>업소용 테이블 <b>59,000원부터</b></span><span>상판 <b>53종</b> · 의자 <b>71종</b></span><span>사장님 후기 <b>평점 4.9</b></span></div>
   <div class="v2-btns"><a class="v2-btn gold" href="https://pf.kakao.com/_BZeSX/chat">사진 보내고 견적받기</a><a class="v2-btn line" href="#estimate">10초 예상견적</a></div>
  </div>
+  <div class="v2-vcard"><video autoplay muted loop playsinline poster="/images/process/02-pressing.webp" preload="metadata"><source src="/videos/factory-film-20261019.mp4" type="video/mp4"></video></div>
+ </div></div>
 </section>
 
 <section class="v2-sec" id="v2-type">
