@@ -51,8 +51,8 @@
   <div class="qb-step"><h3>의자 <em>선택 · 금액은 별도 견적</em></h3><p class="qb-pick">선택: <b data-qb="pickChair"></b></p><div class="qb-rail" data-qb="chairs"></div></div>
   <div class="qb-sum">
    <div class="qb-tag" data-qb="tag"><small>테이블 예상 금액 · 부가세 포함</small><b data-qb="total"></b>
-    <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd></dl></div>
-   <div><p class="qb-note">배송비, 다리 형태, 수저통, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button></div>
+    <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd></dl><div class="qb-ev" data-qb="ev" hidden></div></div>
+   <div><p class="qb-note">배송비, 다리 형태, 수저통, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
   </div>`;
  sec.prepend(box);sec.classList.add('qb-on');
  const bar=document.createElement('div');bar.className='qb-bar';bar.setAttribute('aria-hidden','true');
@@ -103,10 +103,22 @@
   $('sSize').textContent=SN[st.size]+' × '+st.qty+'개';
   $('sChair').textContent=st.chair?st.chair+' (별도 견적)':'선택 안 함';
   $('sSupply').textContent=won(supply)+' (개당 '+won(unit)+')';
+  // 12/7~12/13 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
+  const ev=$('ev'),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
+  if(today>='2026-12-07'&&today<='2026-12-13'&&st.size===0){
+   const save=(P.premium[0]-P.middle[0])*st.qty,evTotal=Math.round(P.middle[0]*st.qty*1.1);
+   let t;
+   if(st.grade==='premium')t='<b>이번 주 이벤트 적용 가능</b> 12/13(일)까지 계약금 입금 시 고급형을 중급형 가격으로 — 개당 129,000원 → 89,000원, 이 구성 기준 <b>'+won(save)+'</b>(부가세 별도) 아껴요. 이벤트 적용 시 '+won(evTotal)+'(부가세 포함).';
+   else if(st.grade==='middle')t='<b>이번 주 이벤트</b> 같은 89,000원에 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/13(일)까지 계약금 입금 기준.';
+   else t='<b>이번 주 이벤트</b> 개당 30,000원만 더하면 고급형(시그니처)을 중급형 가격 89,000원에 만들 수 있어요. 12/13(일)까지 계약금 입금 기준.';
+   ev.innerHTML=t+'<button type="button" class="qb-ev-btn" data-qb-ev>고급형으로 바꿔 보기</button>';ev.hidden=false;
+   const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
+  }else ev.hidden=true;
  }
  function sync(){writeLegacy();render();}
  function send(){writeLegacy();q('#estimate-confirm').click();}
  $('send').onclick=send;$('barSend').onclick=send;
+ $('sms').onclick=()=>{writeLegacy();const b=document.getElementById('quote-request-open');if(b)b.click();window.meotAnalytics?.track('qb_sms_open');};
 
  // Picks made elsewhere on the page (design/chair cards, grade table) land in the legacy form; pull them in.
  function pull(){readLegacy();drawTops();drawChairs();render();}
