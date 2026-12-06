@@ -49,7 +49,7 @@ function render(left,confirmed,updatedAt){
   var hidden=false;try{hidden=sessionStorage.getItem(KEY)==='1'}catch(e){}
   if(!hidden){
     var s=document.createElement('div');s.id='meotSlotsStrip';s.className='meotSlots';s.setAttribute('role','region');s.setAttribute('aria-label',label);
-    s.innerHTML='<div class="ms-in"><span class="ms-title"><span class="ms-long">시그니처 등급 </span>'+p.m+'월 10팀 한정</span><span>'+count+'</span>'+(closed?'':clock)+'<button type="button" class="ms-go">'+(closed?(p.m%12+1)+'월 예약 문의 →':'자리 문의 →')+'</button></div><button type="button" class="ms-x" aria-label="안내 닫기">×</button>';
+    s.innerHTML='<div class="ms-in"><span class="ms-title"><span class="ms-long">고급형(시그니처) </span>'+p.m+'월 10팀 한정</span><span>'+count+'</span>'+(closed?'':clock)+'<button type="button" class="ms-go">'+(closed?(p.m%12+1)+'월 예약 문의 →':'자리 문의 →')+'</button></div><button type="button" class="ms-x" aria-label="안내 닫기">×</button>';
     var header=document.querySelector('.site-header');
     if(header&&header.parentNode)header.parentNode.insertBefore(s,header);else document.body.insertBefore(s,document.body.firstChild);
     s.querySelector('.ms-go').onclick=function(){openChat('한정 제작 띠배너')};
@@ -60,8 +60,8 @@ function render(left,confirmed,updatedAt){
   if(table&&table.parentNode){
     var c=document.createElement('div');c.id='meotSlotsCard';c.className='meotSlots';c.setAttribute('role','note');c.setAttribute('aria-label',label);
     var upd=updatedAt?String(updatedAt).slice(0,10).replace(/-/g,'.'):'';
-    c.innerHTML='<span class="ms-title">시그니처 등급 '+p.m+'월 한정 제작</span><span class="ms-row"><span>'+count+'</span>'+(closed?'':clock)+'</span>'+
-      '<span class="ms-note">공장 생산 일정상 시그니처는 한 달 10팀까지만 받습니다'+(confirmed!=null?' · 확정 '+confirmed+'팀':'')+(upd?' ('+upd+' 기준)':'')+'</span>';
+    c.innerHTML='<span class="ms-title">고급형(시그니처) '+p.m+'월 한정 제작</span><span class="ms-row"><span>'+count+'</span>'+(closed?'':clock)+'</span>'+
+      '<span class="ms-note">공장 생산 일정상 고급형(시그니처)은 한 달 10팀까지만 받습니다'+(confirmed!=null?' · 확정 '+confirmed+'팀':'')+(upd?' ('+upd+' 기준)':'')+'</span>';
     table.parentNode.insertBefore(c,table);
   }
 

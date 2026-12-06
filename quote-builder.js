@@ -7,7 +7,7 @@
  if(!sec||!document.getElementById('quote-top'))return;
  const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
  const P={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
- const GN={basic:'스탠다드',middle:'프로',premium:'시그니처'};
+ const GN={basic:'기본형(스탠다드)',middle:'중급형(프로)',premium:'고급형(시그니처)'};
  const SIZES=['1200×800','1600×800','1800×800'],SN=['가로 1200 이하','가로 1201~1799','가로 1800 이상'];
  const won=n=>n.toLocaleString('ko-KR')+'원';
  const cardName=el=>(el.querySelector('h3,strong')?.textContent||el.querySelector('img')?.alt||'').trim();
@@ -41,9 +41,9 @@
   <p class="qb-lead">고르는 대로 금액이 바로 바뀝니다. 다 고르면 그 구성 그대로 카카오톡으로 보내실 수 있어요.</p>
   <div class="qb-step"><h3>상판 무늬 <em>${tops.length}종</em></h3><p class="qb-pick">선택: <b data-qb="pickTop"></b></p><div class="qb-sw" data-qb="tops"></div><button type="button" class="qb-more" data-qb="more"></button></div>
   <div class="qb-step"><h3>등급</h3><div class="qb-opts">
-   <label class="qb-opt"><input type="radio" name="qb-grade" value="basic"><span><span class="n">스탠다드</span><span class="s">압착 180℃ · 가압력 150톤</span></span><span class="p">59,000<small>원부터</small></span></label>
-   <label class="qb-opt"><input type="radio" name="qb-grade" value="middle"><span><span class="n">프로<i>BEST</i></span><span class="s">압착 190℃ · 가압력 200톤</span></span><span class="p">89,000<small>원부터</small></span></label>
-   <label class="qb-opt"><input type="radio" name="qb-grade" value="premium"><span><span class="n">시그니처</span><span class="s">압착 200℃ · 가압력 400톤 · 월 10팀 한정</span></span><span class="p">129,000<small>원부터</small></span></label>
+   <label class="qb-opt"><input type="radio" name="qb-grade" value="basic"><span><span class="n">기본형<em class="alias-i">스탠다드</em></span><span class="s">압착 180℃ · 가압력 150톤</span></span><span class="p">59,000<small>원부터</small></span></label>
+   <label class="qb-opt"><input type="radio" name="qb-grade" value="middle"><span><span class="n">중급형<em class="alias-i">프로</em><i>BEST</i></span><span class="s">압착 190℃ · 가압력 200톤</span></span><span class="p">89,000<small>원부터</small></span></label>
+   <label class="qb-opt"><input type="radio" name="qb-grade" value="premium"><span><span class="n">고급형<em class="alias-i">시그니처</em></span><span class="s">압착 200℃ · 가압력 400톤 · 월 10팀 한정</span></span><span class="p">129,000<small>원부터</small></span></label>
   </div><p class="qb-pick" style="margin-top:10px">온도와 가압력은 제조 공정 설정값입니다. 사용 가능 온도나 수명을 뜻하지 않습니다.</p></div>
   <div class="qb-step"><h3>규격과 수량 <em>세로 800mm 이하 · 900은 별도 안내</em></h3><div class="qb-opts">
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
@@ -66,7 +66,7 @@
   (showAll?sigFirst:sigFirst.slice(0,16)).forEach(t=>{
    const b=document.createElement('button');b.type='button';b.className='qb-s'+(/시그니처|MT0/.test(t.n)?' sig':'');
    b.setAttribute('aria-pressed',String(st.top===t.n));b.setAttribute('aria-label',t.n+' 상판 선택');
-   b.innerHTML='<img alt="" loading="lazy"><span></span>';b.querySelector('img').src=t.img;b.querySelector('span').textContent=t.n.replace('시그니처 ','');
+   b.innerHTML='<img alt="" loading="lazy"><span></span>';b.querySelector('img').src=t.img;b.querySelector('span').textContent=t.n.replace('고급형(시그니처) ','');
    b.onclick=()=>{st.top=st.top===t.n?'':t.n;drawTops();sync();};el.append(b);
   });
   $('more').textContent=showAll?'접기':'상판 '+tops.length+'종 모두 보기';
