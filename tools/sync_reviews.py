@@ -123,6 +123,15 @@ def main():
             'body': body,
             'photos': photos,
         })
+    mpath = os.path.join(OUT, 'manual.json')
+    if os.path.exists(mpath):
+        seen = {r['id'] for r in reviews}
+        for r in json.load(open(mpath, encoding='utf-8')).get('reviews', []):
+            if r.get('id') in seen or not str(r.get('body') or '').strip():
+                continue
+            ph = [p for p in (r.get('photos') or [])[:3] if os.path.exists(os.path.join(OUT, p))]
+            keep.update(os.path.basename(p) for p in ph)
+            reviews.append({**r, 'rating': max(1, min(5, int(r.get('rating') or 5))), 'photos': ph})
     reviews.sort(key=lambda x: x['created'], reverse=True)
     for f in os.listdir(PHOTOS):
         if f.endswith('.webp') and f not in keep:

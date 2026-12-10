@@ -2,6 +2,34 @@
  "schemaVersion": 1,
  "reviews": [
   {
+   "id": "mt-20261209-homeplus-fc",
+   "storeName": "홈플러스 푸드코트",
+   "business": "푸드코트",
+   "grade": "중급형",
+   "rating": 5,
+   "created": "2026-12-09",
+   "body": "원하는 크기로 나오니까 좋네요. 기성품으로 찾을 때는 마음에 드는 사이즈가 없었거든요.",
+   "photos": [
+    "photos/mt-20261209-homeplus-fc-1.webp",
+    "photos/mt-20261209-homeplus-fc-2.webp",
+    "photos/mt-20261209-homeplus-fc-3.webp"
+   ]
+  },
+  {
+   "id": "mt-20261209-iretek",
+   "storeName": "이레텍 구내식당",
+   "business": "구내식당",
+   "grade": "고급형",
+   "rating": 5,
+   "created": "2026-12-09",
+   "body": "사진으로만 보고 골라서 걱정했는데 실제로 받아보니 괜찮네요. 잘 쓰겠습니다.",
+   "photos": [
+    "photos/mt-20261209-iretek-1.webp",
+    "photos/mt-20261209-iretek-2.webp",
+    "photos/mt-20261209-iretek-4.webp"
+   ]
+  },
+  {
    "id": "1Awx9cHz0WDqhm7D_GYx1Kg-t9fy7IXD4",
    "storeName": "명품대게",
    "business": "한식",
