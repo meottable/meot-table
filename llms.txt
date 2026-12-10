@@ -91,3 +91,9 @@
 - [식당 오픈 전 테이블 발주 순서](https://meottable.com/guide/order-schedule.html): 단계별 발주 순서와 상담 준비물
 - [식당 중고 테이블 vs 새 테이블](https://meottable.com/guide/used-vs-new.html): 비용·수량·크기 통일·타공 비교, 중고 구매 체크리스트
 - [식당 테이블 상판 재질 비교](https://meottable.com/guide/table-materials.html): LPM·HPL·원목·스테인리스 비교, 업종별 추천
+
+## 업종별 테이블
+
+- [구내식당 테이블 맞춤 제작](https://meottable.com/use/cafeteria.html): 사내 구내식당 화이트 상판 롱테이블 납품 사례, 배치 기준, 가격표와 실제 후기
+- [푸드코트 테이블 맞춤 제작](https://meottable.com/use/food-court.html): 2인 테이블을 붙여 4인·단체석으로 쓰는 푸드코트 구성, 납품 사진과 후기
+- [중식당 회전 원탁 맞춤 제작](https://meottable.com/use/chinese-round-table.html): 대형 원탁과 회전판을 함께 맞춘 중식당 납품 사례와 주문 전 확인할 점
