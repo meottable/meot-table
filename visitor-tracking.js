@@ -25,8 +25,9 @@
   once('source_'+source);
   const sections=[['factory','공장'],['estimate','견적'],['grades','등급'],['design','디자인'],['chairs','의자'],['portfolio','납품'],['customer-reviews','후기']];
   let lastSection='other', exits=0;
+  const seen=new Set();
   if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){once('section_'+e.target.id);lastSection=e.target.id;}});},{rootMargin:'-15% 0px -15% 0px',threshold:0});
+    const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){once('section_'+e.target.id);lastSection=e.target.id;seen.add(e.target.id);}});},{rootMargin:'-15% 0px -15% 0px',threshold:0});
     sections.forEach(([id])=>{const el=document.getElementById(id);if(el)observer.observe(el);});
   }
   let pending=false;
@@ -37,7 +38,12 @@
   document.addEventListener('click',e=>{
     const el=e.target.closest('a,button');if(!el)return;
     const all=(el.getAttribute('href')||'')+' '+el.textContent;
-    if(/pf\.kakao|카카오|^tel:|전화 상담/.test(all)){once('contact');once('contact_source_'+source);}
+    if(/pf\.kakao|카카오|^tel:|전화 상담/.test(all)){
+      once('contact');once('contact_source_'+source);
+      // Journey: which section the visitor was on, and which sections they had seen, before contacting.
+      once('contact_after_'+lastSection);
+      seen.forEach(id=>once('contact_seen_'+id));
+    }
     if(el.closest('#estimate'))once('quote');
   },true);
   document.addEventListener('change',e=>{if(e.target.closest('#estimate'))once('quote');},true);
