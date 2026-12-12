@@ -134,14 +134,14 @@
   cmp.innerHTML='<p>같은 구성, 등급별 예상 금액</p>'+['basic','middle','premium'].map(g=>{const v=calc(g),d=v-total;
    return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g].replace(/\(.*\)/,'')+'</span><em>'+(g===st.grade?'선택 중':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR'))+'</em><b>'+won(v)+'</b></button>';}).join('');
   cmp.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.grade=b.dataset.g;sync();});
-  // 12/7~12/13 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
+  // 12/7~12/20(연장) 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
   const ev=$('ev'),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
-  if(today>='2026-12-07'&&today<='2026-12-13'&&st.size===0){
+  if(today>='2026-12-07'&&today<='2026-12-20'&&st.size===0){
    const save=(P.premium[0]-P.middle[0])*st.qty,evTotal=Math.round(P.middle[0]*st.qty*1.1);
    let t;
-   if(st.grade==='premium')t='<b>이번 주 이벤트 적용 가능</b> 12/13(일)까지 계약금 입금 시 고급형을 중급형 가격으로 — 개당 129,000원 → 89,000원, 이 구성 기준 <b>'+won(save)+'</b>(부가세 별도) 아껴요. 이벤트 적용 시 '+won(evTotal)+'(부가세 포함).';
-   else if(st.grade==='middle')t='<b>이번 주 이벤트</b> 같은 89,000원에 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/13(일)까지 계약금 입금 기준.';
-   else t='<b>이번 주 이벤트</b> 개당 30,000원만 더하면 고급형(시그니처)을 중급형 가격 89,000원에 만들 수 있어요. 12/13(일)까지 계약금 입금 기준.';
+   if(st.grade==='premium')t='<b>이벤트 연장 · 적용 가능</b> 12/20(일)까지 계약금 입금 시 고급형을 중급형 가격으로 — 개당 129,000원 → 89,000원, 이 구성 기준 <b>'+won(save)+'</b>(부가세 별도) 아껴요. 이벤트 적용 시 '+won(evTotal)+'(부가세 포함).';
+   else if(st.grade==='middle')t='<b>이벤트 1주 연장</b> 같은 89,000원에 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/20(일)까지 계약금 입금 기준.';
+   else t='<b>이벤트 1주 연장</b> 개당 30,000원만 더하면 고급형(시그니처)을 중급형 가격 89,000원에 만들 수 있어요. 12/20(일)까지 계약금 입금 기준.';
    ev.innerHTML=t+'<button type="button" class="qb-ev-btn" data-qb-ev>고급형으로 바꿔 보기</button>';ev.hidden=false;
    const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
   }else ev.hidden=true;
