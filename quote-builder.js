@@ -13,8 +13,8 @@
  const cardName=el=>(el.querySelector('h3,strong')?.textContent||el.querySelector('img')?.alt||'').trim();
  const cardImg=el=>{const im=el.querySelector('img');return im?(im.currentSrc||im.getAttribute('src')):'';};
  const tops=qa('#design [data-product]').map(el=>({n:cardName(el),img:cardImg(el)})).filter(x=>x.n);
- const chairs=qa('#chairs [data-product]').map(el=>({n:cardName(el),img:cardImg(el)})).filter(x=>x.n);
- const st={top:'',grade:'basic',size:0,qty:10,chair:''};
+ const chairs=qa('#chairs [data-product]').map(el=>({n:cardName(el),img:cardImg(el),c:el.dataset.cat||'',p:!!el.dataset.pick})).filter(x=>x.n);let ccat='pick';
+ const st={top:'',grade:'basic',size:0,qty:10,chair:'',spoon:false,open:''};const SPOON=26000;
 
  function readLegacy(){
   st.top=q('#quote-top').value||'';
@@ -22,6 +22,7 @@
   const i=SIZES.indexOf(q('#quote-size').value);st.size=i<0?0:i;
   const n=parseInt(q('#quantity').value,10);st.qty=n>=1&&n<=999?n:10;
   st.chair=q('#estimate-chair').checked?(q('#quote-chair').value||''):'';
+  st.spoon=q('#estimate-cutlery').value==='yes';st.open=q('#quote-delivery').value||'';
  }
  function fire(el,type){el.dispatchEvent(new Event(type,{bubbles:true}));}
  function writeLegacy(){
@@ -32,6 +33,8 @@
   const c=q('#quote-chair'),ec=q('#estimate-chair');
   if(c.value!==st.chair){c.value=st.chair;fire(c,'change');}
   if(ec.checked!==!!st.chair){ec.checked=!!st.chair;fire(ec,'change');}
+  const cu=q('#estimate-cutlery'),cv=st.spoon?'yes':'undecided';if(cu.value!==cv&&!(cu.value==='no'&&!st.spoon)){cu.value=cv;fire(cu,'change');}
+  const dl=q('#quote-delivery');if(dl.value!==st.open){dl.value=st.open;fire(dl,'input');fire(dl,'change');}
  }
 
  const sigFirst=[...tops.filter(t=>/시그니처|MT0/.test(t.n)),...tops.filter(t=>!/시그니처|MT0/.test(t.n))];
@@ -48,11 +51,17 @@
   <div class="qb-step"><h3>규격과 수량 <em>세로 800mm 이하 · 900은 별도 안내</em></h3><div class="qb-opts">
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
   </div><div class="qb-qty" role="group" aria-label="테이블 수량"><button type="button" data-qb="minus" aria-label="수량 줄이기">−</button><output data-qb="qty" aria-live="polite"></output><button type="button" data-qb="plus" aria-label="수량 늘리기">+</button></div></div>
+  <div class="qb-step"><h3>추가 옵션</h3>
+   <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 26,000원</span></span><span class="p" data-qb="spoonP"></span></label>
+   <p class="qb-pick qb-free">✔ 불판·인덕션 타공은 <b>무료</b>예요. 쓰실 기기 모델만 상담 때 알려주세요.</p></div>
+  <div class="qb-step"><h3>오픈 예정일 <em>선택</em></h3>
+   <label class="qb-date"><input type="date" data-qb="open" aria-label="오픈 예정일"></label>
+   <p class="qb-sched" data-qb="sched" aria-live="polite">날짜를 넣으면 언제까지 사양을 정하면 되는지 알려드려요.</p></div>
   <div class="qb-step"><h3>의자 <em>선택 · 금액은 별도 견적</em></h3><p class="qb-pick">선택: <b data-qb="pickChair"></b></p><div class="qb-rail" data-qb="chairs"></div></div>
   <div class="qb-sum">
-   <div class="qb-tag" data-qb="tag"><small>테이블 예상 금액 · 부가세 포함</small><b data-qb="total"></b>
-    <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd></dl><div class="qb-ev" data-qb="ev" hidden></div></div>
-   <div><p class="qb-note">배송비, 다리 형태, 수저통, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
+   <div class="qb-tag" data-qb="tag"><small>예상 금액 · 부가세 포함</small><b data-qb="total"></b>
+    <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd><dt>수저통</dt><dd data-qb="sSpoon"></dd></dl><div class="qb-cmp" data-qb="cmp"></div><div class="qb-ev" data-qb="ev" hidden></div></div>
+   <div><p class="qb-note">배송비, 다리 형태, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
   </div>`;
  sec.prepend(box);sec.classList.add('qb-on');
  const bar=document.createElement('div');bar.className='qb-bar';bar.setAttribute('aria-hidden','true');
@@ -76,7 +85,11 @@
   const el=$('chairs');el.innerHTML='';
   const none=document.createElement('button');none.type='button';none.className='qb-c none';none.textContent='선택 안 함';
   none.setAttribute('aria-pressed',String(!st.chair));none.onclick=()=>{st.chair='';drawChairs();sync();};el.append(none);
-  chairs.forEach(c=>{
+  if(!el.previousElementSibling||!el.previousElementSibling.classList.contains('qb-ccat')){const bar=document.createElement('div');bar.className='qb-ccat';
+   [['pick','추천'],['wood','나무'],['metal','철제·블랙'],['point','골드·포인트'],['cushion','쿠션'],['sofa','소파·벤치'],['all','전체']].forEach(([k,l])=>{const t=document.createElement('button');t.type='button';t.dataset.k=k;t.textContent=l;t.onclick=()=>{ccat=k;drawChairs();};bar.append(t);});
+   el.before(bar);}
+  el.previousElementSibling.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.k===ccat)));
+  chairs.filter(c=>ccat==='all'||(ccat==='pick'?c.p:c.c===ccat)||st.chair===c.n).forEach(c=>{
    const b=document.createElement('button');b.type='button';b.className='qb-c';b.setAttribute('aria-pressed',String(st.chair===c.n));
    b.innerHTML='<img alt="" loading="lazy"><span></span>';b.querySelector('img').src=c.img;b.querySelector('span').textContent=c.n;
    b.onclick=()=>{st.chair=c.n;drawChairs();sync();};el.append(b);
@@ -85,10 +98,13 @@
  qa('input[name=qb-grade]').forEach(i=>i.onchange=()=>{st.grade=i.value;sync();});
  qa('input[name=qb-size]').forEach(i=>i.onchange=()=>{st.size=+i.value;sync();});
  $('minus').onclick=()=>{st.qty=Math.max(1,st.qty-1);sync();};
+ $('spoon').onchange=e=>{st.spoon=e.target.checked;sync();};
+ $('open').onchange=e=>{st.open=e.target.value;sync();};
  $('plus').onclick=()=>{st.qty=Math.min(999,st.qty+1);sync();};
 
  function render(){
-  const unit=P[st.grade][st.size],supply=unit*st.qty,total=Math.round(supply*1.1);
+  const spoonSup=st.spoon?SPOON*st.qty:0,calc=g=>Math.round((P[g][st.size]*st.qty+spoonSup)*1.1);
+  const unit=P[st.grade][st.size],supply=unit*st.qty,total=calc(st.grade);
   qa('input[name=qb-grade]').forEach(i=>i.checked=i.value===st.grade);
   qa('input[name=qb-size]').forEach(i=>i.checked=+i.value===st.size);
   qa('[data-qb-sp]').forEach(e=>e.innerHTML=P[st.grade][+e.dataset.qbSp].toLocaleString('ko-KR')+'<small>원 / 개</small>');
@@ -102,7 +118,22 @@
   $('sGrade').textContent=GN[st.grade];
   $('sSize').textContent=SN[st.size]+' × '+st.qty+'개';
   $('sChair').textContent=st.chair?st.chair+' (별도 견적)':'선택 안 함';
-  $('sSupply').textContent=won(supply)+' (개당 '+won(unit)+')';
+  $('sSupply').innerHTML=won(supply+spoonSup)+'<small>테이블 개당 '+won(unit)+'</small>';
+  $('sSpoon').textContent=st.spoon?st.qty+'개 · '+won(spoonSup):'미포함';
+  $('spoon').checked=st.spoon;$('spoonP').innerHTML=st.spoon?'+'+(SPOON*st.qty).toLocaleString('ko-KR')+'<small>원</small>':'';
+  $('open').value=st.open;
+  const sc=$('sched');
+  if(!st.open){sc.className='qb-sched';sc.textContent='날짜를 넣으면 언제까지 사양을 정하면 되는지 알려드려요.';}
+  else{const td=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date())+'T00:00:00'),od=new Date(st.open+'T00:00:00');
+   const days=Math.round((od-td)/864e5),dd=n=>{const d=new Date(od);d.setDate(d.getDate()-n);return (d.getMonth()+1)+'월 '+d.getDate()+'일';};
+   if(days<0){sc.className='qb-sched';sc.textContent='지난 날짜예요. 날짜를 다시 확인해 주세요.';}
+   else if(days>=14){sc.className='qb-sched ok';sc.innerHTML='<b>'+dd(14)+'</b>까지 사양을 정하시면 여유 있게 준비할 수 있어요. (제작은 사양 확정 후 보통 7일)';}
+   else if(days>=8){sc.className='qb-sched warn';sc.innerHTML='늦어도 <b>'+dd(7)+'</b>까지는 사양을 정하셔야 해요. 주문이 많을 땐 2주까지 걸릴 수 있어 빨리 상담하시는 게 좋아요.';}
+   else{sc.className='qb-sched hot';sc.innerHTML='일정이 빠듯해요. <a href="tel:050713118562">바로 전화</a> 주시면 가능한지 먼저 확인해 드릴게요.';}}
+  const cmp=$('cmp');
+  cmp.innerHTML='<p>같은 구성, 등급별 예상 금액</p>'+['basic','middle','premium'].map(g=>{const v=calc(g),d=v-total;
+   return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g].replace(/\(.*\)/,'')+'</span><em>'+(g===st.grade?'선택 중':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR'))+'</em><b>'+won(v)+'</b></button>';}).join('');
+  cmp.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.grade=b.dataset.g;sync();});
   // 12/7~12/13 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
   const ev=$('ev'),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
   if(today>='2026-12-07'&&today<='2026-12-13'&&st.size===0){
@@ -128,3 +159,5 @@
  }),{threshold:.06}).observe(box);
  pull();
 })();
+
+(function(){const st=document.createElement('style');st.textContent='.qb-chk{cursor:pointer}.qb-chk input{accent-color:#1f3a2e}.qb-free{margin-top:10px}.qb-date input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfbd;border-radius:12px;background:#fff;width:100%;max-width:260px;box-sizing:border-box}.qb-sched{margin:10px 0 0;font-size:14px;line-height:1.55;color:#6b5f52}.qb-sched.ok{color:#1f3a2e}.qb-sched.warn{color:#8a5a00}.qb-sched.hot{color:#a33}.qb-sched a{color:inherit;font-weight:800}.qb-tag>b{white-space:nowrap;font-size:clamp(30px,9vw,38px)}.qb-tag dd{word-break:keep-all}.qb-tag dd small{display:block;font-size:12px;font-weight:600;opacity:.7}.qb-cmp{margin-top:16px;display:grid;gap:6px}.qb-cmp p{margin:0 0 2px;font-size:13px;font-weight:700;opacity:.75}.qb-cmp button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:left;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:inherit;white-space:nowrap}.qb-cmp button span{font-size:14px;font-weight:800}.qb-cmp button em{font-style:normal;font-size:12px;font-weight:600;opacity:.7;text-align:right}.qb-cmp button b{font-size:15px;font-weight:900;text-align:right;letter-spacing:-.02em}.qb-cmp button[aria-pressed=true]{background:#fff;border-color:#1f3a2e;box-shadow:inset 0 0 0 1px #1f3a2e}.qb-ccat{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.qb-ccat button{flex:none;border:1px solid #d9cfbd;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.qb-ccat button[aria-pressed=true]{background:#1f3a2e;color:#fff;border-color:#1f3a2e}';document.head.append(st);})();
