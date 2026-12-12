@@ -132,7 +132,7 @@
    else{sc.className='qb-sched hot';sc.innerHTML='일정이 빠듯해요. <a href="tel:050713118562">바로 전화</a> 주시면 가능한지 먼저 확인해 드릴게요.';}}
   const cmp=$('cmp');
   cmp.innerHTML='<p>같은 구성, 등급별 예상 금액</p>'+['basic','middle','premium'].map(g=>{const v=calc(g),d=v-total;
-   return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g]+'</span><b>'+won(v)+'</b><em>'+(g===st.grade?'지금 선택':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR')+'원')+'</em></button>';}).join('');
+   return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g].replace(/\(.*\)/,'')+'</span><b>'+won(v)+'</b><em>'+(g===st.grade?'지금 선택':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR')+'원')+'</em></button>';}).join('');
   cmp.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.grade=b.dataset.g;sync();});
   // 12/7~12/13 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
   const ev=$('ev'),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
