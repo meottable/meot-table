@@ -57,7 +57,7 @@
   <div class="qb-step"><h3>오픈 예정일 <em>선택</em></h3>
    <label class="qb-date"><input type="date" data-qb="open" aria-label="오픈 예정일"></label>
    <p class="qb-sched" data-qb="sched" aria-live="polite">날짜를 넣으면 언제까지 사양을 정하면 되는지 알려드려요.</p></div>
-  <div class="qb-step"><h3>의자 <em>선택 · 금액은 별도 견적</em></h3><p class="qb-pick">선택: <b data-qb="pickChair"></b></p><div class="qb-rail" data-qb="chairs"></div></div>
+  <div class="qb-step"><h3>의자 <em>선택 · 테이블당 4개 기준</em></h3><p class="qb-pick">선택: <b data-qb="pickChair"></b></p><div class="qb-rail" data-qb="chairs"></div></div>
   <div class="qb-sum">
    <div class="qb-tag" data-qb="tag"><small>예상 금액 · 부가세 포함</small><b data-qb="total"></b>
     <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd><dt>수저통</dt><dd data-qb="sSpoon"></dd></dl><div class="qb-cmp" data-qb="cmp"></div><div class="qb-ev" data-qb="ev" hidden></div></div>
@@ -81,19 +81,16 @@
   $('more').textContent=showAll?'접기':'상판 '+tops.length+'종 모두 보기';
  }
  $('more').onclick=()=>{showAll=!showAll;drawTops();if(!showAll)$('tops').scrollIntoView({block:'start'});};
+ const CT=[['목재 의자','나무 프레임 · 따뜻한 느낌',(chairs.find(c=>/곡선 등받이 원목 의자 · 월넛/.test(c.n))||{}).img],['철재 의자','철제 프레임 · 튼튼하고 깔끔',(chairs.find(c=>/^철재캐빈의자$/.test(c.n))||{}).img]];
+ (function(){const sel=q('#quote-chair');CT.forEach(([n])=>{if(![...sel.options].some(o=>o.value===n)){const o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o);}});})();
  function drawChairs(){
-  const el=$('chairs');el.innerHTML='';
-  const none=document.createElement('button');none.type='button';none.className='qb-c none';none.textContent='선택 안 함';
-  none.setAttribute('aria-pressed',String(!st.chair));none.onclick=()=>{st.chair='';drawChairs();sync();};el.append(none);
-  if(!el.previousElementSibling||!el.previousElementSibling.classList.contains('qb-ccat')){const bar=document.createElement('div');bar.className='qb-ccat';
-   [['pick','추천'],['wood','나무'],['metal','철제·블랙'],['point','골드·포인트'],['cushion','쿠션'],['sofa','소파·벤치'],['all','전체']].forEach(([k,l])=>{const t=document.createElement('button');t.type='button';t.dataset.k=k;t.textContent=l;t.onclick=()=>{ccat=k;drawChairs();};bar.append(t);});
-   el.before(bar);}
-  el.previousElementSibling.querySelectorAll('button').forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.k===ccat)));
-  chairs.filter(c=>ccat==='all'||(ccat==='pick'?c.p:c.c===ccat)||st.chair===c.n).forEach(c=>{
-   const b=document.createElement('button');b.type='button';b.className='qb-c';b.setAttribute('aria-pressed',String(st.chair===c.n));
-   b.innerHTML='<img alt="" loading="lazy"><span></span>';b.querySelector('img').src=c.img;b.querySelector('span').textContent=c.n;
-   b.onclick=()=>{st.chair=c.n;drawChairs();sync();};el.append(b);
-  });
+  const el=$('chairs');el.innerHTML='';el.classList.add('qb-ctype');
+  const mk=(val,title,sub,img)=>{const b=document.createElement('button');b.type='button';b.className='qb-c qb-ct'+(img?'':' none');b.setAttribute('aria-pressed',String(st.chair===val));
+   b.innerHTML=(img?'<img alt="" loading="lazy">':'')+'<span></span><small></small>';if(img)b.querySelector('img').src=img;b.querySelector('span').textContent=title;b.querySelector('small').textContent=sub;
+   b.onclick=()=>{st.chair=val;drawChairs();sync();};el.append(b);};
+  mk('','선택 안 함','테이블만 견적','');
+  CT.forEach(([n,sub,img])=>mk(n,n,sub,img));
+  if(st.chair&&!CT.some(([n])=>n===st.chair))mk(st.chair,st.chair,'위에서 고른 모델',(chairs.find(c=>c.n===st.chair)||{}).img);
  }
  qa('input[name=qb-grade]').forEach(i=>i.onchange=()=>{st.grade=i.value;sync();});
  qa('input[name=qb-size]').forEach(i=>i.onchange=()=>{st.size=+i.value;sync();});
@@ -117,7 +114,7 @@
   $('sTop').textContent=st.top||'상담 후 결정';
   $('sGrade').textContent=GN[st.grade];
   $('sSize').textContent=SN[st.size]+' × '+st.qty+'개';
-  $('sChair').textContent=st.chair?st.chair+' (별도 견적)':'선택 안 함';
+  $('sChair').textContent=st.chair?st.chair+' '+(st.qty*4)+'개 (금액은 견적서에서)':'선택 안 함';
   $('sSupply').innerHTML=won(supply+spoonSup)+'<small>테이블 개당 '+won(unit)+'</small>';
   $('sSpoon').textContent=st.spoon?st.qty+'개 · '+won(spoonSup):'미포함';
   $('spoon').checked=st.spoon;$('spoonP').innerHTML=st.spoon?'+'+(SPOON*st.qty).toLocaleString('ko-KR')+'<small>원</small>':'';
@@ -160,4 +157,4 @@
  pull();
 })();
 
-(function(){const st=document.createElement('style');st.textContent='.qb-chk{cursor:pointer}.qb-chk input{accent-color:#1f3a2e}.qb-free{margin-top:10px}.qb-date input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfbd;border-radius:12px;background:#fff;width:100%;max-width:260px;box-sizing:border-box}.qb-sched{margin:10px 0 0;font-size:14px;line-height:1.55;color:#6b5f52}.qb-sched.ok{color:#1f3a2e}.qb-sched.warn{color:#8a5a00}.qb-sched.hot{color:#a33}.qb-sched a{color:inherit;font-weight:800}.qb-tag>b{white-space:nowrap;font-size:clamp(30px,9vw,38px)}.qb-tag dd{word-break:keep-all}.qb-tag dd small{display:block;font-size:12px;font-weight:600;opacity:.7}.qb-cmp{margin-top:16px;display:grid;gap:6px}.qb-cmp p{margin:0 0 2px;font-size:13px;font-weight:700;opacity:.75}.qb-cmp button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:left;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:inherit;white-space:nowrap}.qb-cmp button span{font-size:14px;font-weight:800}.qb-cmp button em{font-style:normal;font-size:12px;font-weight:600;opacity:.7;text-align:right}.qb-cmp button b{font-size:15px;font-weight:900;text-align:right;letter-spacing:-.02em}.qb-cmp button[aria-pressed=true]{background:#fff;border-color:#1f3a2e;box-shadow:inset 0 0 0 1px #1f3a2e}.qb-ccat{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.qb-ccat button{flex:none;border:1px solid #d9cfbd;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.qb-ccat button[aria-pressed=true]{background:#1f3a2e;color:#fff;border-color:#1f3a2e}';document.head.append(st);})();
+(function(){const st=document.createElement('style');st.textContent='.qb-ctype{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible!important}.qb-ct{width:auto!important;min-height:0!important;display:flex!important;flex-direction:column;align-items:stretch;text-align:center!important}.qb-ct img{border-radius:8px;background:#f4efe6}.qb-ct span{white-space:normal!important;text-align:center;margin-top:6px}.qb-ct small{display:block;font-size:11px;color:#7a6e60;margin-top:2px;line-height:1.35}.qb-ct.none{justify-content:center}.qb-chk{cursor:pointer}.qb-chk input{accent-color:#1f3a2e}.qb-free{margin-top:10px}.qb-date input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid #d9cfbd;border-radius:12px;background:#fff;width:100%;max-width:260px;box-sizing:border-box}.qb-sched{margin:10px 0 0;font-size:14px;line-height:1.55;color:#6b5f52}.qb-sched.ok{color:#1f3a2e}.qb-sched.warn{color:#8a5a00}.qb-sched.hot{color:#a33}.qb-sched a{color:inherit;font-weight:800}.qb-tag>b{white-space:nowrap;font-size:clamp(30px,9vw,38px)}.qb-tag dd{word-break:keep-all}.qb-tag dd small{display:block;font-size:12px;font-weight:600;opacity:.7}.qb-cmp{margin-top:16px;display:grid;gap:6px}.qb-cmp p{margin:0 0 2px;font-size:13px;font-weight:700;opacity:.75}.qb-cmp button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:left;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.55);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:inherit;white-space:nowrap}.qb-cmp button span{font-size:14px;font-weight:800}.qb-cmp button em{font-style:normal;font-size:12px;font-weight:600;opacity:.7;text-align:right}.qb-cmp button b{font-size:15px;font-weight:900;text-align:right;letter-spacing:-.02em}.qb-cmp button[aria-pressed=true]{background:#fff;border-color:#1f3a2e;box-shadow:inset 0 0 0 1px #1f3a2e}.qb-ccat{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none}.qb-ccat button{flex:none;border:1px solid #d9cfbd;background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.qb-ccat button[aria-pressed=true]{background:#1f3a2e;color:#fff;border-color:#1f3a2e}';document.head.append(st);})();
