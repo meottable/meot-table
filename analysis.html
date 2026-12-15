@@ -18,19 +18,54 @@ button{width:100%;margin-top:20px;padding:17px;border:0;border-radius:999px;back
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step span{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#e1eadf;color:var(--green);font-weight:800;font-size:15px}.step h3{font-size:21px;margin:14px 0 8px}.step p{color:var(--muted);line-height:1.65}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#173326;color:#fff;padding:13px 18px;opacity:0;pointer-events:none;transition:.2s}#toast.show{opacity:1}
 @media(max-width:820px){main{padding-top:36px}.lead{font-size:16px}.hero{grid-template-columns:1fr;gap:38px}.benefits{grid-template-columns:1fr}.grid{grid-template-columns:1fr}label.full{grid-column:auto}.steps{grid-template-columns:1fr}form{padding:24px}}
-</style></head><body>
+</style><style id="mk-20261215">
+.mk-top{margin-bottom:56px}.mk-h1{font-size:clamp(34px,5vw,58px);line-height:1.18;letter-spacing:-.05em;margin:14px 0 16px}.mk-h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 62%,#e4cca0 62%)}
+.shock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:30px}
+.sbox{background:#1b160e;color:#fffdfa;border-radius:18px;padding:24px}.sbox .big{font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.3;margin:0 0 16px}.sbox .big em{font-style:normal;color:#ff8a6b}
+.shops{display:flex;gap:10px;margin-bottom:14px}.shop{flex:1;max-width:64px;aspect-ratio:1/1.05;transition:opacity .6s,filter .6s}.shop.off{opacity:.28;filter:grayscale(1)}.src{font-size:12px;opacity:.65;margin:0}
+.calc{background:#fffdfa;border:2px solid var(--ink);border-radius:18px;padding:22px}.calc h3{margin:0 0 14px;font-size:20px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}.crow label{font-weight:500;font-size:15px}.crow input{margin:0;min-height:46px;padding:8px 10px;text-align:right;font-size:16px}
+.lost{margin-top:14px;padding:16px;border-radius:12px;background:#fbe9e4;color:#8a2a16}.lost small{display:block;font-size:14px;font-weight:700}.lost b{display:block;font-size:clamp(30px,5vw,40px);line-height:1.15;font-weight:800}.lost span{font-size:14px;color:#6b3a2c}
+.rep{background:var(--ink);color:#fffdfa;border-radius:18px;padding:24px}.rep .s{font-size:12px;color:#e4cca0;margin:0 0 14px}
+.rhd{display:flex;align-items:center;gap:18px;margin-bottom:20px}.ring{width:108px;height:108px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e4cca0 calc(var(--v)*1%),#2f5a45 0)}
+.ring>div{width:84px;height:84px;border-radius:50%;background:var(--ink);display:grid;place-items:center;text-align:center;line-height:1.1}.ring b{font-size:32px}.ring small{font-size:12px;opacity:.75}
+.rhd h3{margin:0 0 4px;font-size:20px}.rhd p{margin:0;font-size:14px;opacity:.8}.grade{display:inline-block;background:#e4cca0;color:#1b160e;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;margin-top:6px}
+.bars{display:grid;gap:12px;margin-bottom:18px}.bar .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}.bar .tr{height:10px;border-radius:99px;background:#2f5a45}.bar .f{height:100%;border-radius:99px;background:#e4cca0}
+.verdict{background:rgba(255,253,250,.08);border-left:3px solid #e4cca0;padding:12px 14px;border-radius:8px;font-size:15px;line-height:1.6}.lock{margin:14px 0 0;font-size:13px;opacity:.75;line-height:1.5}
+@media(max-width:820px){.shock{grid-template-columns:1fr}.mk-top{margin-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.shop{transition:none}}
+</style>
+</head><body>
 <header><a class="brand" href="/">멋:테이블</a><a href="tel:0507-1311-8562">전화 상담</a></header>
-<main><section class="hero"><div><p class="eyebrow">테이블 제작 고객 혜택</p><h1>후보 상권, 계약 전에<br>한 번 더 봅니다.<br><em>30만원 상당 보고서,</em><br><em>무료로 드립니다.</em></h1><div class="offer"><span class="was">상권분석 보고서 300,000원</span><span class="now">테이블 제작 고객 0원</span></div>
-<p class="lead">주소와 업종을 남겨주시면 배후 수요, 접근성, 경쟁 구도와 좌석 운영 관점에서 1차 검토해드립니다. 가구 견적을 위한 형식적인 상담이 아니라, 실제 영업에 도움이 되는 질문부터 함께 정리합니다.</p>
-<div class="benefits"><div><b>유동인구·입지</b><span>유동·배후수요·접근성의 핵심 체크</span></div><div><b>경쟁 매장</b><span>동종업종 분포와 차별화 포인트</span></div><div><b>고객층·동선</b><span>주요 고객층, 좌석 구성·테이블 규격·동선 의견</span></div><div><b>SNS 운영 방향</b><span>오픈 후 어떤 채널에 무엇을 올릴지 방향 정리</span></div></div></div>
-<form id="apply"><h2>무료 상권분석 신청</h2><p>확인 후 담당자가 순서대로 연락드립니다.</p><div class="grid">
+<main><section class="mk-top"><p class="eyebrow">창업 준비 사장님 무료 혜택</p><h1 class="mk-h1">이 자리, <em>장사 될까요?</em></h1><p class="lead">계약서에 도장 찍기 전에 확인하세요. 후보지 주소와 업종만 남기시면 상권 점수를 무료로 보내드립니다.</p>
+<div class="shock"><div class="sbox"><p class="big">새로 문 연 가게<br><em>5곳 중 3곳 이상</em>이 5년 안에 사라집니다</p><div class="shops" id="shops"></div><p class="src">국가데이터처 2025년 기업생멸행정통계: 신생기업 5년 생존율 36.5% (전 업종 기준)</p></div>
+<div class="calc"><h3>자리 잘못 고르면, 돌려받지 못하는 돈</h3><div class="crow"><label for="c1">권리금</label><input id="c1" inputmode="numeric" value="3000"></div><div class="crow"><label for="c2">인테리어·가구·주방</label><input id="c2" inputmode="numeric" value="5000"></div><div class="crow"><label for="c3">월세 × 버티는 6개월</label><input id="c3" inputmode="numeric" value="1200"></div><div class="lost" aria-live="polite"><small>잘못된 자리에 거는 돈</small><b id="lostv">9,200만 원</b><span>상권 점수 확인 비용은 0원입니다. (단위: 만 원, 숫자를 바꿔보세요)</span></div></div></div></section>
+<section class="hero"><div><div class="rep" aria-label="상권 점수 예시"><p class="s">받으시는 결과 예시 · 실제 매장 정보는 가렸습니다</p><div class="rhd"><div class="ring" style="--v:78"><div><span><b>78</b><br><small>/ 100</small></span></div></div><div><h3>부산 ○○동 · 국밥집</h3><p>반경 500m 기준 상권 점수</p><span class="grade">B등급 · 입점 가능</span></div></div><div class="bars" id="bars"></div><div class="verdict">점심 직장인 수요는 충분합니다. 다만 500m 안에 같은 업종이 4곳이라, 좌석 회전을 빠르게 하는 테이블 구성이 승부처입니다.</div><p class="lock">테이블 계약 시: 매출 시나리오 · 경쟁 매장 지도 · 오픈 로드맵이 담긴 8장 상세 보고서(30만원 상당)까지 무료</p></div>
+<div class="benefits"><div><b>상권 점수 100점 만점</b><span>입지·유동인구·경쟁·접근성 4가지 점수와 등급</span></div><div><b>경쟁 매장 현황</b><span>반경 500m 안 같은 업종 수와 차별화 포인트</span></div><div><b>한 줄 판정</b><span>이 자리에서 뭘 조심해야 하는지 솔직하게</span></div><div><b>상담 강요 없음</b><span>점수만 받아보셔도 됩니다</span></div></div></div>
+<form id="apply"><h2>무료 상권 점수 받기</h2><p>영업일 기준 1일 안에 카톡이나 문자로 보내드립니다.</p><div class="grid">
 <label>성함<input name="name" required placeholder="홍길동"></label><label>연락처<input name="phone" required inputmode="tel" placeholder="010-0000-0000"></label>
 <label class="full">후보지 주소<input name="address" required placeholder="예: 경기도 화성시 안연로 33"></label>
 <label>예정 업종<input name="industry" required placeholder="예: 오리고깃집"></label><label>진행 단계<select name="stage"><option>후보지 검토 중</option><option>계약 전</option><option>계약 완료</option><option>오픈 준비 중</option></select></label>
 <label>예상 평수<input name="size" placeholder="예: 35평"></label><label>예상 오픈 시기<input name="opening" placeholder="예: 3개월 이내"></label>
 <label class="full">궁금한 점<textarea name="memo" placeholder="주차, 주변 경쟁점, 예상 좌석 수 등 가장 궁금한 점을 적어주세요."></textarea></label><label class="full" style="display:flex;gap:9px;align-items:flex-start;font-weight:500;line-height:1.5"><input name="privacy" type="checkbox" required style="width:auto;margin:2px 0 0"><span>상담 응대를 위한 개인정보 수집·이용에 동의합니다. 입력 정보는 상담 목적으로만 사용됩니다.</span></label></div>
-<button type="submit">신청 내용 전송하기</button><p class="notice">접수 여부가 확인되지 않으면 카카오톡으로 상담을 이어가 주세요.</p><p id="application-status" role="status" aria-live="polite"></p><div id="application-followup" hidden><button id="application-chat" type="button">신청 내용 복사하고 카카오 열기 →</button><div id="application-manual" hidden><label for="application-text">아래 내용을 길게 눌러 복사해 주세요.</label><textarea id="application-text" readonly></textarea></div><p><a href="https://pf.kakao.com/_BZeSX/chat?bot=true">카카오톡 바로 열기 →</a></p></div></form></section>
+<button type="submit">무료 상권 점수 받기</button><p class="notice">접수 여부가 확인되지 않으면 카카오톡으로 상담을 이어가 주세요.</p><p id="application-status" role="status" aria-live="polite"></p><div id="application-followup" hidden><button id="application-chat" type="button">신청 내용 복사하고 카카오 열기 →</button><div id="application-manual" hidden><label for="application-text">아래 내용을 길게 눌러 복사해 주세요.</label><textarea id="application-text" readonly></textarea></div><p><a href="https://pf.kakao.com/_BZeSX/chat?bot=true">카카오톡 바로 열기 →</a></p></div></form></section>
 <section class="process"><p class="eyebrow">HOW IT WORKS</p><div class="steps"><div class="step"><span>01</span><h3>기본 정보 확인</h3><p>주소와 업종, 현재 진행 단계를 확인합니다.</p></div><div class="step"><span>02</span><h3>1차 상권 검토</h3><p>공개 데이터를 바탕으로 수요·경쟁·접근성을 정리합니다.</p></div><div class="step"><span>03</span><h3>상담 제안</h3><p>입지와 운영에 맞는 좌석 구성과 가구 방향을 안내합니다.</p></div></div></section></main>
+<script>
+(function(){
+var bars=[['입지 경쟁력',82],['유동인구',74],['경쟁 강도 (높을수록 유리)',61],['접근성',88]];
+document.getElementById('bars').innerHTML=bars.map(function(x){return '<div class="bar"><div class="t"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div class="tr"><div class="f" style="width:'+x[1]+'%"></div></div></div>'}).join('');
+var svg='<svg class="shop" viewBox="0 0 64 68" aria-hidden="true"><path d="M4 26h56v40H4z" fill="#e4cca0"/><path d="M0 10h64l-4 16H4z" fill="#28523e"/><path d="M4 2h56v8H4z" fill="#b99a61"/><path d="M24 40h16v26H24z" fill="#173326"/><path d="M8 36h12v12H8zM44 36h12v12H44z" fill="#fffdfa"/></svg>';
+var shops=document.getElementById('shops');shops.innerHTML=svg+svg+svg+svg+svg;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fmt(n){if(n>=10000){var r=n%10000;return Math.floor(n/10000)+'억'+(r?' '+r.toLocaleString()+'만':'')+' 원'}return n.toLocaleString()+'만 원'}
+function calc(){var v=0;['c1','c2','c3'].forEach(function(id){v+=parseInt(String(document.getElementById(id).value).replace(/\D/g,''),10)||0});document.getElementById('lostv').textContent=fmt(v)}
+['c1','c2','c3'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+var ring=document.querySelector('.ring'),num=ring.querySelector('b');
+function offShops(){[].slice.call(shops.children,2).forEach(function(s,i){setTimeout(function(){s.classList.add('off')},reduce?0:500+i*450)})}
+function countUp(){if(reduce)return;var t0=null;function go(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1200),v=Math.round(78*p);num.textContent=v;ring.style.setProperty('--v',v);if(p<1)requestAnimationFrame(go)}requestAnimationFrame(go)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);if(e.target===shops)offShops();else countUp()})},{threshold:.5});io.observe(shops);io.observe(ring)}else{offShops()}
+})();
+</script>
 <script src="/lead-db.js?v=20261006-consult-flow-2"></script><script src="/contact-flow.js?v=20261006-consult-flow-2"></script>
 <script>
 const form=document.getElementById('apply'),status=document.getElementById('application-status');let applicationText='',applicationPending=false;
