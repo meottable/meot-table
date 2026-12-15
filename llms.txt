@@ -76,7 +76,7 @@
 ## 주요 페이지
 
 - [홈페이지](https://meottable.com/): 등급표, 10초 예상견적, 상판·의자 카탈로그, 자주 묻는 질문
-- [납품 사례](https://meottable.com/cases/): 식당·고깃집·단체석·룸 납품 사진 11곳 (사례별 Q&A 포함)
+- [납품 사례](https://meottable.com/cases/): 식당·고깃집·단체석·룸 납품 사진 13곳 (사례별 Q&A 포함)
 - [고객 후기](https://meottable.com/reviews/): 사장님이 직접 남긴 후기 전문
 - [무료 상권분석](https://meottable.com/analysis.html)
 - [네이버 블로그](https://blog.naver.com/yc9262): 업소용 테이블·식당 창업 연재 글
