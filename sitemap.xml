@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://meottable.com/cases/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -161,4 +161,12 @@
 <url><loc>https://meottable.com/use/gukbap-korean.html</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
 <url><loc>https://meottable.com/use/pub-izakaya.html</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
 <url><loc>https://meottable.com/use/group-room.html</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url>
+    <loc>https://meottable.com/cases/case-15.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://meottable.com/cases/case-16.html</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
 </urlset>
