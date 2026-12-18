@@ -1,0 +1,13 @@
+/* 모바일 견적 선택지를 PC처럼 3칸 가로 배치 (2026-12-18) */
+@media(max-width:899px){
+ .qb-opts:has(input[name=qb-grade]),.qb-opts:has(input[name=qb-size]){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt,.qb-opts:has(input[name=qb-size]) .qb-opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;padding:14px 6px 12px}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt input,.qb-opts:has(input[name=qb-size]) .qb-opt input{position:absolute;opacity:0;pointer-events:none}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .n,.qb-opts:has(input[name=qb-size]) .qb-opt .n{display:block;font-size:15px;line-height:1.3}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .n .alias-i{display:block;font-size:11px;margin:2px 0 0}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .n i{position:absolute;top:-9px;left:50%;transform:translateX(-50%);margin:0}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .s,.qb-opts:has(input[name=qb-size]) .qb-opt .s{font-size:11.5px;line-height:1.4}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .p,.qb-opts:has(input[name=qb-size]) .qb-opt .p{text-align:center;font-size:15px;margin-top:auto}
+ .qb-opts:has(input[name=qb-grade]) .qb-opt .p small,.qb-opts:has(input[name=qb-size]) .qb-opt .p small{font-size:11px}
+ .qb-opts .qb-opt:has(input:checked){background:#f3f7f4;border-color:var(--qb-green,#173a2b);box-shadow:inset 0 0 0 1.5px var(--qb-green,#173a2b)}
+}
