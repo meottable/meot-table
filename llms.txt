@@ -103,3 +103,4 @@
 - [국밥집·한식당 테이블 맞춤 제작](https://meottable.com/use/gukbap-korean.html): 회전 빠른 한식당 홀 구성, 수저 서랍 옵션, 국밥집 납품 사진과 후기
 - [주점·이자카야 테이블 맞춤 제작](https://meottable.com/use/pub-izakaya.html): 분위기에 맞는 상판과 의자를 함께 맞춘 주점·이자카야 납품 사진과 후기
 - [단체석·룸 테이블 맞춤 제작](https://meottable.com/use/group-room.html): 이어 붙여도 하나처럼 보이는 단체석, 최대 14인 룸·매립 콘센트 납품 사례
+- 로스터 테이블 · 수납장 일체형 테이블 맞춤 제작: https://meottable.com/roaster-table/
