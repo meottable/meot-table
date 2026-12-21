@@ -1,0 +1,50 @@
+name: IndexNow 알림 (Bing)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: '사이트맵 전체 제출'
+        type: boolean
+        default: false
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: 배포 기다리기
+        run: sleep 120
+      - name: 바뀐 페이지 Bing에 알리기
+        env:
+          KEY: 9a86ff964091392ba97ed04e5f8719e5
+          ALL: ${{ inputs.all }}
+        run: |
+          python3 - <<'PY'
+          import os,re,json,subprocess,urllib.request
+          host='meottable.com';key=os.environ['KEY']
+          if os.environ.get('ALL')=='true':
+              urls=re.findall(r'<loc>([^<]+)</loc>',open('sitemap.xml').read())
+          else:
+              try: files=subprocess.check_output(['git','diff','--name-only','HEAD~1','HEAD']).decode().split()
+              except Exception: files=[]
+              urls=[]
+              for f in files:
+                  if not f.endswith('.html') or not os.path.exists(f): continue
+                  if re.search(r'preview|admin|google|backend/|review-service/|ledger',f): continue
+                  s=open(f,encoding='utf-8').read()
+                  if re.search(r'name="robots" content="noindex',s): continue
+                  u='/'+f
+                  if u.endswith('index.html'): u=u[:-10]
+                  urls.append('https://'+host+u)
+          print('제출할 주소',len(urls)); print('\n'.join(urls))
+          if not urls: raise SystemExit(0)
+          body=json.dumps({'host':host,'key':key,'keyLocation':f'https://{host}/{key}.txt','urlList':urls[:10000]}).encode()
+          r=urllib.request.Request('https://api.indexnow.org/indexnow',data=body,headers={'Content-Type':'application/json; charset=utf-8'})
+          try:
+              print('응답',urllib.request.urlopen(r,timeout=30).status)
+          except urllib.error.HTTPError as e:
+              print('응답',e.code,e.read()[:300]); raise SystemExit(0 if e.code==202 else 1)
+          PY
