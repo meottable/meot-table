@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>제작현황 조회 | 멋:테이블</title>
+<meta name="description" content="멋:테이블에서 계약하신 테이블의 제작 진행 상황을 견적번호와 전화번호 뒤 4자리로 확인하세요.">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--g:#1f3d2e;--gold:#c9a45c;--cream:#f6f1e7;--ink:#15130f;--mute:#776e60;--line:#e4dccb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:var(--g);color:#fff;padding:18px 20px}
+.top .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:.08em;color:var(--gold);text-decoration:none;font-size:18px}
+.top a.home{font-size:13px;opacity:.8;text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;line-height:1.3;margin-bottom:8px}
+.lead{color:var(--mute);font-size:15px;margin-bottom:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(31,61,46,.06)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fcfaf6;margin-bottom:14px}
+input:focus{outline:none;border-color:var(--g);background:#fff}
+.hint{font-size:12px;color:var(--mute);margin:-8px 0 14px}
+button{width:100%;font:inherit;font-weight:800;font-size:16px;padding:15px;border:0;border-radius:10px;background:var(--g);color:#fff;cursor:pointer}
+button:active{transform:translateY(1px)}
+.err{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:#fbeee9;color:#8a3a26;font-size:14px}
+.demo{margin-top:12px;font-size:12px;color:var(--mute);text-align:center}
+.demo b{color:var(--ink)}
+#result{display:none;margin-top:22px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+.head .no{font-size:13px;color:var(--mute)}
+.head .item{font-weight:800;font-size:17px}
+.eta{display:inline-block;margin:10px 0 4px;background:var(--gold);color:#1b1407;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
+.note{font-size:14px;color:var(--mute);margin-bottom:18px}
+.bar{height:8px;background:#efe8da;border-radius:99px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#3d6b52);border-radius:99px;transition:width .6s}
+ol.steps{list-style:none;position:relative}
+ol.steps li{position:relative;padding:0 0 22px 44px}
+ol.steps li:before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+ol.steps li:last-child:before{display:none}
+.dot{position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#efe8da;color:var(--mute)}
+li.done .dot{background:var(--g);color:#fff}
+li.done:before{background:var(--g)}
+li.now .dot{background:var(--gold);color:#1b1407;box-shadow:0 0 0 6px rgba(201,164,92,.25)}
+.st{font-weight:800;font-size:16px;display:flex;gap:8px;align-items:center}
+.st small{font-weight:600;font-size:12px;color:var(--mute)}
+.badge{font-size:11px;font-weight:800;background:var(--gold);color:#1b1407;padding:2px 8px;border-radius:99px}
+.desc{font-size:13.5px;color:var(--mute)}
+li.todo .st{color:#a79e8f}
+.ph{margin-top:10px;border-radius:12px;overflow:hidden;position:relative;aspect-ratio:4/3;max-width:420px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px}
+.upd{font-size:12px;color:var(--mute);margin-top:4px}
+.help{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.help a{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:13px;border-radius:10px;border:1.5px solid var(--g);color:var(--g);background:#fff}
+.help a.k{background:#fee500;border-color:#fee500;color:#191600}
+.why{margin-top:28px}
+.why h2{font-size:17px;margin-bottom:10px}
+.why ul{list-style:none;display:grid;gap:8px}
+.why li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.why li b{display:block;font-size:14.5px}
+footer{text-align:center;font-size:12px;color:var(--mute);padding:20px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="/">MEOT TABLE</a><a class="home" href="/">← 홈으로</a></div></header>
+
+<main class="wrap">
+  <h1>제작현황 조회</h1>
+  <p class="lead">계약하신 테이블이 지금 김해 공장 어느 단계에 있는지 확인하세요.<br>매일 오전 업데이트됩니다.</p>
+
+  <form class="card" id="f" autocomplete="off">
+    <label for="no">견적번호</label>
+    <input id="no" placeholder="예) MT-20261221-T13" required>
+    <p class="hint">견적서 맨 위 '견적번호'에 적혀 있습니다.</p>
+    <label for="tel">전화번호 뒤 4자리</label>
+    <input id="tel" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="예) 1234" required>
+    <button type="submit">제작현황 확인하기</button>
+    <div class="err" id="err">일치하는 주문이 없습니다. 견적번호와 번호를 다시 확인해 주시거나, 카카오톡으로 문의해 주세요.</div>
+    <p class="demo">미리보기: 견적번호 <b>MT-DEMO</b> · 뒤 4자리 <b>0000</b></p>
+  </form>
+
+  <section id="result" class="card" aria-live="polite">
+    <div class="head"><div><div class="no" id="rNo"></div><div class="item" id="rItem"></div></div></div>
+    <div class="eta" id="rEta"></div>
+    <p class="note" id="rNote"></p>
+    <div class="bar"><i id="rBar" style="width:0"></i></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="upd" id="rUpd"></p>
+  </section>
+
+  <div class="help">
+    <a class="k" href="https://pf.kakao.com/_BZeSX/chat" target="_blank" rel="noopener">카카오톡 문의</a>
+    <a href="tel:0507-1311-8562">전화 문의</a>
+  </div>
+
+  <section class="why">
+    <h2>멋:테이블 제작 과정</h2>
+    <ul>
+      <li><b>① 계약금 확인</b>입금 확인 후 사양(사이즈·상판·다리)을 최종 확정합니다.</li>
+      <li><b>② 자재 준비</b>확정된 상판 무늬와 속자재를 공장에 준비합니다.</li>
+      <li><b>③ 압착·재단</b>LPM 압착 후 주문 사이즈대로 재단하고 엣지를 마감합니다.</li>
+      <li><b>④ 검수</b>표면·엣지·다리 조립 상태를 한 개씩 확인합니다.</li>
+      <li><b>⑤ 출고 준비</b>포장과 배송 일정을 잡고 미리 연락드립니다.</li>
+      <li><b>⑥ 출고</b>김해 공장에서 출발합니다.</li>
+    </ul>
+  </section>
+</main>
+<footer>멋:테이블 · 김해 직영 공장 · 사진은 실제 김해 공장의 공정 예시 사진입니다.</footer>
+
+<script>
+(function(){
+  var STEPS=[
+    {t:"계약금 확인",d:"입금 확인, 사양 최종 확정",img:null},
+    {t:"자재 준비",d:"상판 무늬·속자재 준비",img:"/images/factory/inside-hall.webp"},
+    {t:"압착·재단",d:"LPM 압착 → 사이즈 재단 → 엣지 마감",img:"/images/factory/inside-press.webp"},
+    {t:"검수",d:"표면·엣지·조립 상태 확인",img:"/images/factory/inside-saw.webp"},
+    {t:"출고 준비",d:"포장, 배송 일정 연락",img:"/images/factory/ship-ready-1.jpg"},
+    {t:"출고",d:"김해 공장 출발",img:"/images/factory/ship-ready-2.jpg"}
+  ];
+  var $=function(id){return document.getElementById(id)};
+  function norm(s){return s.toUpperCase().replace(/\s+/g,"")}
+  async function sha(s){
+    var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+  }
+  $("tel").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4)});
+  $("f").addEventListener("submit",async function(e){
+    e.preventDefault();
+    $("err").style.display="none";$("result").style.display="none";
+    var no=norm($("no").value),tel=$("tel").value;
+    if(!no||tel.length!==4){$("err").style.display="block";return}
+    try{
+      var data=await (await fetch("/order-status.json?t="+Date.now())).json();
+      var o=data.orders[await sha(no+"|"+tel)];
+      if(!o){$("err").style.display="block";return}
+      render(no,o,data.updated);
+    }catch(x){$("err").textContent="잠시 후 다시 시도해 주세요.";$("err").style.display="block"}
+  });
+  function render(no,o,upd){
+    $("rNo").textContent="견적번호 "+no;
+    $("rItem").textContent=o.item||"";
+    $("rEta").textContent=o.eta||"출고일 확정 후 안내드립니다";
+    $("rNote").textContent=o.note||"";
+    $("rBar").style.width=Math.round((o.stage+1)/STEPS.length*100)+"%";
+    var h="";
+    STEPS.forEach(function(s,i){
+      var cls=i<o.stage?"done":(i===o.stage?"now":"todo");
+      var dt=(o.dates&&o.dates[i])?"<small>"+o.dates[i]+"</small>":"";
+      h+='<li class="'+cls+'"><div class="dot">'+(i<o.stage?"✓":(i+1))+'</div>'+
+         '<div class="st">'+s.t+(i===o.stage?' <span class="badge">진행 중</span>':'')+dt+'</div>'+
+         '<div class="desc">'+s.d+'</div>'+
+         ((i===o.stage&&s.img)?'<div class="ph"><img src="'+s.img+'" alt="'+s.t+' 공정 예시 사진" loading="lazy"><span>📍 김해 공장 · 공정 예시</span></div>':'')+
+         '</li>';
+    });
+    $("steps").innerHTML=h;
+    $("rUpd").textContent="마지막 업데이트 "+upd;
+    $("result").style.display="block";
+    $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+})();
+</script>
+</body>
+</html>
