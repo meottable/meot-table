@@ -14,7 +14,7 @@
  const cardImg=el=>{const im=el.querySelector('img');return im?(im.currentSrc||im.getAttribute('src')):'';};
  const tops=qa('#design [data-product]').map(el=>({n:cardName(el),img:cardImg(el)})).filter(x=>x.n);
  const chairs=qa('#chairs [data-product]').map(el=>({n:cardName(el),img:cardImg(el),c:el.dataset.cat||'',p:!!el.dataset.pick})).filter(x=>x.n);let ccat='pick';
- const st={top:'',grade:'basic',size:0,qty:10,chair:'',spoon:false,open:''};const SPOON=26000;
+ const st={top:'',grade:'basic',size:0,qty:10,chair:'',spoon:false,open:''};const SPOON=28000;
 
  function readLegacy(){
   st.top=q('#quote-top').value||'';
@@ -52,7 +52,7 @@
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
   </div><div class="qb-qty" role="group" aria-label="테이블 수량"><button type="button" data-qb="minus" aria-label="수량 줄이기">−</button><output data-qb="qty" aria-live="polite"></output><button type="button" data-qb="plus" aria-label="수량 늘리기">+</button></div></div>
   <div class="qb-step"><h3>추가 옵션</h3>
-   <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 26,000원</span></span><span class="p" data-qb="spoonP"></span></label>
+   <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 28,000원</span></span><span class="p" data-qb="spoonP"></span></label>
    <p class="qb-pick qb-free">✔ 불판·인덕션 타공은 <b>무료</b>예요. 쓰실 기기 모델만 상담 때 알려주세요.</p></div>
   <div class="qb-step"><h3>오픈 예정일 <em>선택</em></h3>
    <label class="qb-date"><input type="date" data-qb="open" aria-label="오픈 예정일"></label>
