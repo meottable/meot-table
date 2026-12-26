@@ -6,8 +6,8 @@ const A=[
  {n:'기본형',a:'스탠다드',p:59000,c:'LPM 압착 상판',f:'36mm 테두리 · PVC 엣지',ton:150,deg:180,who:'초기 비용을 가장 줄일 때'},
  {n:'중급형',a:'프로 · BEST',p:89000,c:'중밀도 MDF · E1',f:'표면 방수 · 방염',ton:200,deg:190,who:'카페·분식처럼 불을 안 쓰는 매장'},
  {n:'고급형',a:'시그니처',p:129000,c:'고밀도 MDF · E0',f:'표면 방수 · 방염',ton:400,deg:200,who:'불판·화로를 쓰는 매장',x:'월 10팀 한정 제작'}];
-const won=n=>n.toLocaleString('ko-KR');
-const CAP=[['겉은 비슷해도 속은 달라요','E0는 E1보다 폼알데하이드가 적게 나오는 등급이에요'],['누르는 힘도 달라요','상판을 압착할 때의 공정 설정값'],['고급형은 불판 매장에 추천해요','뜨거운 냄비나 불판은 꼭 받침을 쓰고 올려 주세요'],['테이블 1개, 이만큼 차이 나요','1200×800 이하 · 부가세·배송 별도']],DUR=[5,3.6,5.4,3.6];
+const won=n=>n.toLocaleString('ko-KR');const EV=location.search.indexOf('evpreview')>-1||(Date.now()>=Date.parse('2026-12-28T00:00:00+09:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+09:00'));if(EV)A[2].p=89000;
+const CAP=[['겉은 비슷해도 속은 달라요','E0는 E1보다 폼알데하이드가 적게 나오는 등급이에요'],['누르는 힘도 달라요','상판을 압착할 때의 공정 설정값'],['고급형은 불판 매장에 추천해요','뜨거운 냄비나 불판은 꼭 받침을 쓰고 올려 주세요'],(EV?['이벤트 기간, 고급형도 89,000원','12/28~1/10 계약금 입금 기준 · 1200×800 이하 · 부가세 별도']:['고급형까지 하루 약 110원','중급형 → 고급형 +40,000원 ÷ 365일 · 1200×800 이하']) ],DUR=[5,3.6,5.4,5];
 const cl=x=>Math.max(0,Math.min(1,x)),sg=(t,a,b)=>cl((t-a)/(b-a)),eo=x=>1-(1-cl(x))**4,ei=x=>cl(x)**2.2,bk=x=>{x=cl(x);return 1+2.9*(x-1)**3+1.9*(x-1)**2},ring=(u,f,d)=>u<0?0:Math.exp(-d*u)*Math.sin(f*u);
 const R=(x,y,w,h,r,a)=>`<rect x="${x-w/2}" y="${y-h/2}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="${r}" ${a}/>`;
 const T=(x,y,z,s,f=INK,w=800)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" font-weight="${w}">${s}</text>`;
@@ -40,24 +40,24 @@ function draw(s,u){let o='';for(let q=1;q<9;q++)o+=`<path d="M${q*120} 0V700" st
  if(s==1){const t0=.4+i*.5,v=u-t0-.28,k=ei((u-t0)/.28),sh=v>0?ring(v,60,10)*[3,5,11][i]:0,h=130,by=430,pt=by-h-(1-k)*110;
   o+=`<g transform="translate(0 ${sh})">`+slab(x,by-h/2,h,i,'gx-c'+i)+R(x,by+24,W+20,48,8,`fill="${INK}"`)+R(x,(pt-60)/2,80,pt-60,0,`fill="#a5aaa4" stroke="${INK}" stroke-width="5"`)+R(x,pt-32,W+10,64,8,`fill="${INK}"`)+'</g>';
   o+=pop(x,560,v>0?bk(v/.35):0,T(0,24,[78,90,112][i],g.ton+'톤',i==2?'#9a6a00':INK,850));o+=T(x,655,44,`${g.n} ${g.deg}℃`,INK,600)}
- if(s==3){const k=eo((u-.15-i*.35)/.6),mx=430,h=mx*g.p/129000*k,b=600,pr=i?A[i-1].p:0,top=b-h,pd=mx*pr/129000,dk=bk((u-1.7-(i-1)*.45)/.4)*(i&&u>1.7+(i-1)*.45);
+ if(s==3){const k=eo((u-.15-i*.35)/.6),mx=370,h=mx*g.p/129000*k,b=600,pr=i?A[i-1].p:0,top=b-h,pd=mx*pr/129000,dk=bk((u-1.7-(i-1)*.45)/.4)*(i&&u>1.7+(i-1)*.45);
   o+=R(x,b-h/2,230,h,0,`fill="#cf9f6c" stroke="${INK}" stroke-width="5"`);
-  if(i&&dk>0){const dh=h-pd;o+=R(x,b-pd-dh/2,230,dh*cl(dk),0,`fill="${GR}" stroke="${INK}" stroke-width="5"`)+pop(x,b-pd-dh/2,dk,T(0,17,50,'+'+won(g.p-pr),'#fff',800))+`<path d="M${X[i-1]+115} ${b-pd}H${x-115}" stroke="${INK}" stroke-width="4" stroke-dasharray="12 9"/>`}
-  if(k>.02)o+=`<g opacity="${cl(k*2-.6)}">${T(x,top-24,58,won(g.p)+'원',INK,850)}</g>`;o+=T(x,662,48,g.n,INK,700)}
+  if(i&&dk>0&&g.p>pr){const dh=h-pd;o+=R(x,b-pd-dh/2,230,dh*cl(dk),0,`fill="${GR}" stroke="${INK}" stroke-width="5"`)+pop(x,b-pd-dh/2,dk,T(0,17,50,'+'+won(g.p-pr),'#fff',800))+`<path d="M${X[i-1]+115} ${b-pd}H${x-115}" stroke="${INK}" stroke-width="4" stroke-dasharray="12 9"/>`}
+  if(k>.02)o+=`<g opacity="${cl(k*2-.6)}">${T(x,top-24,58,won(g.p)+'원',EV&&i==2?'#9a6a00':INK,850)}${EV&&i==2?T(x,top-92,34,'129,000원','#8a8f88',700)+`<path d="M${x-82} ${top-103}H${x+82}" stroke="#b5402f" stroke-width="5"/>`:''}</g>`;o+=T(x,662,48,g.n,INK,700)}
  });
  if(s==0&&u>.95&&u<1.85){const x=-60+1200*((u-.95)/.9);o+=`<path d="M20 358H${x}" stroke="${GO}" stroke-width="7" stroke-dasharray="20 12"/><g transform="translate(${x} 358) rotate(${u*900})"><circle r="50" fill="#d9d5d1" stroke="${INK}" stroke-width="5"/>${[0,45,90,135,180,225,270,315].map(a=>`<path d="M-12 -47L5 -69L15 -45Z" fill="${INK}" transform="rotate(${a})"/>`).join('')}<circle r="12" fill="${INK}"/></g>`}
- if(s==3)o+=`<path d="M40 600H1040" stroke="${INK}" stroke-width="6"/>`;
+ if(s==3){o+=`<path d="M40 600H1040" stroke="${INK}" stroke-width="6"/>`;const q=eo((u-2.6)/.5);if(q>0)o+=`<g opacity="${q}" transform="translate(0 ${(1-q)*30})">${R(540,62,820,104,22,`fill="${GR}" stroke="${INK}" stroke-width="5"`)}${T(540,82,54,EV?'이벤트 기간 차이 0원':'+40,000원 = 하루 약 110원','#fff',850)}</g>`}
  if(s==2)o=good(u);
  $('v').innerHTML=o}
 let sc=0,t=0,last=0,auto=true,vis=false,raf=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function head(){[$('ct').textContent,$('cs').textContent]=CAP[sc];$('v').setAttribute('aria-label',[ '속자재: 기본형 LPM 압착 상판, 중급형 중밀도 MDF E1, 고급형 고밀도 MDF E0','압착 힘: 기본형 150톤, 중급형 200톤, 고급형 400톤','고급형 특징: 열기에 더 강한 구성, 색이 잘 변하지 않는 표면, 닦아내기 쉬운 기름때','가격: 기본형 59,000원, 중급형 89,000원, 고급형 129,000원'][sc]);document.querySelectorAll('#gx-steps [data-s]').forEach((b,i)=>{b.setAttribute('aria-pressed',i==sc);b.firstChild.style.width=0})}
+function head(){[$('ct').textContent,$('cs').textContent]=CAP[sc];$('v').setAttribute('aria-label',[ '속자재: 기본형 LPM 압착 상판, 중급형 중밀도 MDF E1, 고급형 고밀도 MDF E0','압착 힘: 기본형 150톤, 중급형 200톤, 고급형 400톤','고급형 특징: 열기에 더 강한 구성, 색이 잘 변하지 않는 표면, 닦아내기 쉬운 기름때',(EV?'가격: 이벤트 기간 고급형도 중급형과 같은 89,000원':'가격: 기본형 59,000원, 중급형 89,000원, 고급형 129,000원, 중급형에서 고급형까지 1년 쓰면 하루 약 110원')][sc]);document.querySelectorAll('#gx-steps [data-s]').forEach((b,i)=>{b.setAttribute('aria-pressed',i==sc);b.firstChild.style.width=0})}
 function go(n,a){sc=n;t=still?DUR[n]:0;auto=a&&!still;last=0;head();draw(sc,t);run()}
 const AT=[0, 6.82, 11.73, 21.42, 30.73],RT=[1.35,1.15,1.95,1.7],au=$('au');let on=false;
 function label(){$('snd').textContent=on?'■ 설명 끄기':'🔊 설명 들으며 보기';$('snd').setAttribute('aria-pressed',on)}
 function off(){if(!on)return;on=false;au.pause();label();t=DUR[sc];draw(sc,t)}
 function voice(){if(!on)return;const c=au.currentTime;let n=c>=AT[3]?3:c>=AT[2]?2:c>=AT[1]?1:0;if(n!=sc){sc=n;head()}t=Math.min(DUR[n],(c-AT[n])/RT[n]);draw(sc,still?DUR[n]:t);$('s'+n).firstChild.style.width=cl((c-AT[n])/(AT[n+1]-AT[n]))*100+'%';requestAnimationFrame(voice)}
 function listen(n){cancelAnimationFrame(raf);raf=0;auto=false;sc=n;t=0;head();draw(n,0);on=true;label();au.currentTime=AT[n];au.play().then(voice).catch(()=>{off();$('msg').textContent='소리를 재생하지 못했어요. 한 번 더 눌러 주세요.';$('msg').hidden=false;setTimeout(()=>$('msg').hidden=true,2600)})}
-$('snd').onclick=()=>on?off():listen(0);au.onended=off;document.addEventListener('visibilitychange',()=>{if(document.hidden)off()});
+$('snd').onclick=()=>on?off():listen(0);au.onended=()=>{off();go(3,true)};document.addEventListener('visibilitychange',()=>{if(document.hidden)off()});
 function run(){if(on)return;if(!raf&&vis&&!still)raf=requestAnimationFrame(tick)}
 function tick(n){raf=0;if(!vis)return void(last=0);t+=last?Math.min(.05,(n-last)/1000):0;last=n;const e=t>=DUR[sc];
  draw(sc,t);$('s'+sc).firstChild.style.width=(auto?cl(t/DUR[sc])*100:0)+'%';
