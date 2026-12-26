@@ -7,6 +7,7 @@
  if(!sec||!document.getElementById('quote-top'))return;
  const q=s=>document.querySelector(s),qa=s=>Array.from(document.querySelectorAll(s));
  const P={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
+ const EVN=(location.search.indexOf('evpreview')>-1||(Date.now()>=Date.parse('2026-12-28T00:00:00+09:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+09:00')));if(EVN)P.premium=P.middle.slice();
  const GN={basic:'기본형(스탠다드)',middle:'중급형(프로)',premium:'고급형(시그니처)'};
  const SIZES=['1200×800','1600×800','1800×800'],SN=['가로 1200 이하','가로 1201~1799','가로 1800 이상'];
  const won=n=>n.toLocaleString('ko-KR')+'원';
@@ -46,7 +47,7 @@
   <div class="qb-step"><h3>등급</h3><div class="qb-opts">
    <label class="qb-opt"><input type="radio" name="qb-grade" value="basic"><span><span class="n">기본형<em class="alias-i">스탠다드</em></span><span class="s">압착 180℃ · 가압력 150톤</span></span><span class="p">59,000<small>원부터</small></span></label>
    <label class="qb-opt"><input type="radio" name="qb-grade" value="middle"><span><span class="n">중급형<em class="alias-i">프로</em><i>BEST</i></span><span class="s">압착 190℃ · 가압력 200톤</span></span><span class="p">89,000<small>원부터</small></span></label>
-   <label class="qb-opt"><input type="radio" name="qb-grade" value="premium"><span><span class="n">고급형<em class="alias-i">시그니처</em></span><span class="s">압착 200℃ · 가압력 400톤 · 월 10팀 한정</span></span><span class="p">129,000<small>원부터</small></span></label>
+   <label class="qb-opt"><input type="radio" name="qb-grade" value="premium"><span><span class="n">고급형<em class="alias-i">시그니처</em></span><span class="s">압착 200℃ · 가압력 400톤 · 월 10팀 한정</span></span><span class="p">${EVN?'<s style="font-size:.7em;color:#999;font-weight:500">129,000</s> 89,000':'129,000'}<small>원부터</small></span></label>
   </div><p class="qb-pick" style="margin-top:10px">온도와 가압력은 제조 공정 설정값입니다. 사용 가능 온도나 수명을 뜻하지 않습니다.</p></div>
   <div class="qb-step"><h3>규격과 수량 <em>세로 800mm 이하 · 900은 별도 안내</em></h3><div class="qb-opts">
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
@@ -129,7 +130,7 @@
    else{sc.className='qb-sched hot';sc.innerHTML='일정이 빠듯해요. <a href="tel:050713118562">바로 전화</a> 주시면 가능한지 먼저 확인해 드릴게요.';}}
   const cmp=$('cmp');
   cmp.innerHTML='<p>같은 구성, 등급별 예상 금액</p>'+['basic','middle','premium'].map(g=>{const v=calc(g),d=v-total;
-   return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g].replace(/\(.*\)/,'')+'</span><em>'+(g===st.grade?'선택 중':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR'))+'</em><b>'+won(v)+'</b></button>';}).join('');
+   return '<button type="button" data-g="'+g+'" aria-pressed="'+(g===st.grade)+'"><span>'+GN[g].replace(/\(.*\)/,'')+'</span><em>'+(g===st.grade?'선택 중':d===0?'같은 금액':(d>0?'+':'−')+Math.abs(d).toLocaleString('ko-KR'))+'</em><b>'+won(v)+'</b></button>';}).join('');
   cmp.querySelectorAll('button').forEach(b=>b.onclick=()=>{st.grade=b.dataset.g;sync();});
   // 12/7~12/20(연장) 고급형 무료 업그레이드(가로 1200 이하, 기간 내 계약금 입금 기준)
   const ev=$('ev'),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
@@ -139,6 +140,13 @@
    if(st.grade==='premium')t='<b>이벤트 연장 · 적용 가능</b> 12/20(일)까지 계약금 입금 시 고급형을 중급형 가격으로 — 개당 129,000원 → 89,000원, 이 구성 기준 <b>'+won(save)+'</b>(부가세 별도) 아껴요. 이벤트 적용 시 '+won(evTotal)+'(부가세 포함).';
    else if(st.grade==='middle')t='<b>이벤트 1주 연장</b> 같은 89,000원에 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/20(일)까지 계약금 입금 기준.';
    else t='<b>이벤트 1주 연장</b> 개당 30,000원만 더하면 고급형(시그니처)을 중급형 가격 89,000원에 만들 수 있어요. 12/20(일)까지 계약금 입금 기준.';
+   ev.innerHTML=t+'<button type="button" class="qb-ev-btn" data-qb-ev>고급형으로 바꿔 보기</button>';ev.hidden=false;
+   const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
+  }else if(EVN){
+   const d=(P.middle[st.size]-P.basic[st.size]);let t;
+   if(st.grade==='premium')t='<b>신년 오픈 지원 적용 중</b> 고급형을 중급형 가격으로 계산했어요 — 개당 '+won(P.middle[st.size])+'. 12/28~1/10 계약금 입금 기준.';
+   else if(st.grade==='middle')t='<b>신년 오픈 지원</b> 같은 금액으로 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
+   else t='<b>신년 오픈 지원</b> 개당 '+won(d)+'만 더하면 고급형(시그니처)으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
    ev.innerHTML=t+'<button type="button" class="qb-ev-btn" data-qb-ev>고급형으로 바꿔 보기</button>';ev.hidden=false;
    const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
   }else ev.hidden=true;

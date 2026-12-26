@@ -105,7 +105,7 @@
   q(kind==='chair'?'#quote-chair':'#quote-top').append(option);
   el.setAttribute('aria-label',name+' 선택하고 견적 보기');
  });
- const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};
+ const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};if((location.search.indexOf('evpreview')>-1||(Date.now()>=Date.parse('2026-12-28T00:00:00+09:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+09:00')))){sizePrices.premium=sizePrices.middle.slice();prices.premium.price=89000;prices.premium.name='고급형(시그니처) · 신년 이벤트(중급형 가격)';}
  function tableUnitPrice(grade,width,depth){
   if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>800)return null;
   // 가격표 기준: 1200 이하 / 1201~1799 / 1800 이상. 세로 801 이상은 별도 단가라 상담 때 안내.
