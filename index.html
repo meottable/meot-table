@@ -451,90 +451,15 @@ var cards=[].slice.call(rail.querySelectorAll('[data-cat]'));var tabs=[].slice.c
 var cur='wood',allBtn=sec.querySelector('[data-catalog-all]');function show(t){cur=t;var open=allBtn&&allBtn.getAttribute('aria-expanded')==='true',n=0;cards.forEach(function(c){var on=(t==='all'||(t==='pick'?c.dataset.pick:c.dataset.cat===t));if(on)n++;c.hidden=!on||(!open&&n>8);});
 tabs.forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.chairTab===t));});rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'));
 document.dispatchEvent(new CustomEvent('chairtab',{detail:t}));}
-tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.chairTab);});});if(allBtn)allBtn.addEventListener('click',function(){setTimeout(function(){show(cur);},0);});show('wood');})();</script></section></div><section class="grades" id="grades" aria-labelledby="grades-heading"><style>
-#grades .mg-grade-content{max-width:1000px;margin:0 auto;color:#173147;font-family:inherit;background:#fff;padding:28px;box-sizing:border-box;word-break:keep-all}
-#grades .mg-grade-content *{box-sizing:border-box}
-#grades .mg-grade-content .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:0 0 26px;max-width:none}
-#grades .mg-grade-content h2{font-size:30px;line-height:1.3;letter-spacing:-1px;margin:0}
-#grades .mg-grade-content .small{font-size:12px;color:#606d75;line-height:1.7;margin:0}
-#grades .mg-grade-content .comparison{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
-#grades .mg-grade-content .comparison th,#grades .mg-grade-content .comparison td{text-align:left;padding:15px 12px;border-bottom:1px solid #dce1e3;vertical-align:top}
-#grades .mg-grade-content .comparison th:first-child{width:22%;padding-left:0;color:#606d75;font-weight:400}
-#grades .mg-grade-content .comparison thead th{font-size:19px;font-weight:600;border-bottom:2px solid #d7a72d}
-#grades .mg-grade-content .comparison thead th:last-child{color:#fff;background:#122f44}
-#grades .mg-grade-content .comparison strong{font-size:24px;letter-spacing:-.8px;font-weight:600;white-space:nowrap}
-#grades .mg-grade-content .unit{font-size:11px;color:#606d75;display:block;margin-top:3px}
-#grades .mg-grade-content .emphasis{background:#faf6e9}
-#grades .mg-grade-content .grade-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#faf8f2}
-#grades .mg-grade-content .grade-photo-row td{padding:14px 8px 16px}
-#grades .mg-grade-content .legs-note{display:block;font-size:13px;font-weight:600;color:#906a11;margin-top:7px}
-#grades .mg-grade-content .zoom-name{padding:0;width:100%;border:0;font:inherit;min-height:44px;text-align:left;color:inherit;background:transparent}
-#grades .mg-grade-content .zoom-photo-button{display:block;width:100%;border:0;padding:0;color:#173147;background:transparent;font:inherit}
-#grades .mg-grade-content .zoom-label{display:block;padding:8px 1px;font-size:11px;line-height:1.4;color:#906a11}
-#grades .mg-grade-content [hidden]{display:none!important}
-#grades .mg-grade-content .grade-rec{display:inline-block;margin-top:6px;padding:3px 8px;font-size:11px;font-weight:700;color:#122f44;background:#d7a72d;border-radius:2px}
-#grades .mg-grade-content .grade-diff{margin-top:6px;color:#906a11;font-weight:600;line-height:1.5}
-#grades .mg-grade-content .grade-zoom{margin:24px 0;border-top:3px solid #d7a72d;background:#faf8f2;padding:24px;scroll-margin-top:110px}
-#grades .mg-grade-content .zoom-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-#grades .mg-grade-content .zoom-eyebrow{font-size:12px;color:#606d75}
-#grades .mg-grade-content .zoom-heading h3{font-size:27px;margin:0}
-#grades .mg-grade-content #mg-zoom-close{min-height:44px;border:1px solid #dce1e3;background:#fff;padding:10px 16px;border-radius:2px;font:inherit;color:#173147}
-#grades .mg-grade-content .zoom-body{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:26px;align-items:start}
-#grades .mg-grade-content #mg-zoom-image{display:block;width:100%;height:auto}
-#grades .mg-grade-content .zoom-price{font-size:27px;font-weight:600}
-#grades .mg-grade-content #mg-zoom-legs{color:#906a11;font-weight:600;margin:7px 0}
-#grades .mg-grade-content .zoom-specs .small{margin-top:13px}
-#grades .mg-grade-content .zoom-specs dl{margin:24px 0}
-#grades .mg-grade-content .zoom-specs dl div{border-top:1px solid #dce1e3;padding:13px 0}
-#grades .mg-grade-content .zoom-specs dt{font-size:13px;color:#606d75}
-#grades .mg-grade-content .zoom-specs dd{margin:4px 0 0;font-size:20px;font-weight:600}
-#grades .mg-grade-content .quality-split-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 0}
-#grades .mg-grade-content .quality-card-button{justify-content:center;text-align:center;border-radius:2px;min-width:0;font-size:13px;color:#173147}
-@media(max-width:600px){#grades .mg-grade-content{padding:20px 12px}#grades .mg-grade-content .section-head{display:block}#grades .mg-grade-content .section-head .small{margin-top:10px}#grades .mg-grade-content h2{font-size:24px}#grades .mg-grade-content .comparison th,#grades .mg-grade-content .comparison td{padding:13px 5px;font-size:12px;overflow-wrap:anywhere}#grades .mg-grade-content .comparison th:first-child{width:19%}#grades .mg-grade-content .comparison thead th{font-size:15px}#grades .mg-grade-content .comparison strong{font-size:16px}#grades .mg-grade-content .grade-photo-row td{padding:10px 3px}#grades .mg-grade-content .legs-note{font-size:12px}#grades .mg-grade-content .grade-zoom{padding:15px}#grades .mg-grade-content .zoom-body{grid-template-columns:1fr;gap:18px}#grades .mg-grade-content #mg-zoom-close{padding:9px 10px;font-size:13px}#grades .mg-grade-content .zoom-specs dl{display:grid;grid-template-columns:1fr 1fr;gap:12px}#grades .mg-grade-content .quality-card-button{font-size:11px;padding:10px 4px}}
-
-#grades .mg-grade-content .zoom-body{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
-#grades .mg-grade-content .mg-description-subtitle{font-size:18px;font-weight:600;color:#173147;margin:0 0 10px}
-#grades .mg-grade-content .mg-description-text{font-size:14px;line-height:1.8;color:#606d75;margin:0 0 20px;word-break:keep-all}
-#grades .mg-grade-content .zoom-specs dl{margin:20px 0}
-#grades .mg-grade-content .zoom-specs dd{font-size:17px}
-@media(max-width:600px){#grades .mg-grade-content .zoom-body{grid-template-columns:1fr}#grades .mg-grade-content .zoom-specs dl{grid-template-columns:1fr}}
-</style><div class="wrap"><div class="mg-grade-content" data-grade-release="20260928-click-description"><div class="section-head"><h2 id="grades-heading">우리 매장에는<br>어떤 등급이 맞을까요?</h2><p class="small">등급별 투자 금액과 속자재·제작 공정을 비교해보세요.<br>사진을 누르면 실제 제품과 설명을 볼 수 있습니다.</p></div>
-<table class="comparison"><thead><tr><th scope="col">제작 등급</th><th scope="col"><button type="button" class="zoom-name cursor-interaction" data-grade-zoom="0" aria-expanded="false" aria-controls="mg-zoom" aria-label="기본형(스탠다드) 사진과 설명 보기">기본형<small class="alias">스탠다드</small></button></th><th scope="col" class="emphasis"><button type="button" class="zoom-name cursor-interaction" data-grade-zoom="1" aria-expanded="false" aria-controls="mg-zoom" aria-label="중급형(프로) 사진과 설명 보기">중급형 · BEST<small class="alias">프로</small></button></th><th scope="col"><button type="button" class="zoom-name cursor-interaction" data-grade-zoom="2" aria-expanded="false" aria-controls="mg-zoom" aria-label="고급형(시그니처) 사진과 설명 보기">고급형<small class="alias">시그니처</small></button><span class="grade-rec">불판·화로 매장 추천</span></th></tr></thead><tbody><tr class="grade-photo-row"><th scope="row">실제 제품</th><td><button type="button" class="zoom-photo-button cursor-interaction" data-grade-zoom="0" aria-expanded="false" aria-controls="mg-zoom" aria-label="기본형(스탠다드) 사진과 설명 보기"><img class="grade-photo" data-grade-photo="0" src="/images/grades/basic-real-20261218.webp" alt="기본형(스탠다드) 실제 제품 사진" width="960" height="1280" loading="lazy" decoding="async"><span class="zoom-label">사진·설명 보기 ＋</span></button><span class="unit">기본형 제작 사례</span></td><td class="emphasis"><button type="button" class="zoom-photo-button cursor-interaction" data-grade-zoom="1" aria-expanded="false" aria-controls="mg-zoom" aria-label="중급형(프로) 사진과 설명 보기"><img class="grade-photo" data-grade-photo="1" src="/images/grades/middle-real-20260928.webp" alt="중급형(프로) 실제 제품 사진" width="960" height="1280" loading="lazy" decoding="async"><span class="zoom-label">사진·설명 보기 ＋</span></button><span class="unit">중급형 제작 사례</span></td><td><button type="button" class="zoom-photo-button cursor-interaction" data-grade-zoom="2" aria-expanded="false" aria-controls="mg-zoom" aria-label="고급형(시그니처) 사진과 설명 보기"><img class="grade-photo" data-grade-photo="2" src="/images/grades/premium-real-20260928.webp" alt="고급형(시그니처) 실제 제품 사진" width="960" height="1280" loading="lazy" decoding="async"><span class="zoom-label">사진·설명 보기 ＋</span></button><span class="unit">고급형 제작 사례</span></td></tr><tr class="choice-row"><th scope="row">속자재·마감</th><td><b>LPM 압착 상판</b><span>36mm 테두리 · PVC 엣지</span></td><td class="emphasis"><b>중밀도 MDF · E1</b><span>표면 방수 · 방염</span></td><td><b>고밀도 MDF · E0</b><span>표면 방수 · 방염</span></td></tr><tr class="choice-row"><th scope="row">압착 공정</th><td><b>180℃</b><span>가압력 150 ton</span></td><td class="emphasis"><b>190℃</b><span>가압력 200 ton</span></td><td><b>200℃</b><span>가압력 400 ton</span></td></tr><tr><th scope="row">시작 가격</th><td><strong>59,000</strong><span class="unit">원부터</span></td><td class="emphasis"><strong>89,000</strong><span class="unit">원부터</span></td><td><strong>129,000</strong><span class="unit">원부터</span><span class="unit grade-limit">월 10팀 한정 제작</span><span class="unit grade-diff">중급형보다 테이블당 +40,000원<br>1년 쓰면 하루 약 110원</span></td></tr></tbody></table><section class="grade-zoom" id="mg-zoom" aria-labelledby="mg-zoom-title" hidden>
-<div class="zoom-heading"><div><span class="zoom-eyebrow">실제 제품 · 등급 안내</span><h3 id="mg-zoom-title">기본형(스탠다드)</h3></div><button type="button" id="mg-zoom-close" class="cursor-interaction">상세 닫기 ×</button></div>
-<div class="zoom-body"><img id="mg-zoom-image" alt=""><div class="zoom-specs"><p id="mg-description-subtitle" class="mg-description-subtitle"></p><p id="mg-description-text" class="mg-description-text"></p><div id="mg-zoom-price" class="zoom-price"></div><p id="mg-zoom-legs" hidden>추가옵션 별도</p><p class="small">1200×800 이하 기준<br>부가세·배송비·추가 옵션 별도</p><dl><div><dt>상판 테두리</dt><dd>36mm · PVC 엣지밴딩</dd></div><div><dt>프레스 공정 온도</dt><dd id="mg-zoom-temp"></dd></div><div><dt>프레스 가압력</dt><dd id="mg-zoom-force"></dd></div></dl><p class="small">규격·패턴·타공·수저통·다리 형태는 제작 전 협의합니다. 추가 구성과 비용은 견적서에 구분해 안내합니다.</p><p class="small">온도와 가압력은 제조 공정 설정값이며, 사용 가능 온도를 뜻하지 않습니다.</p></div></div>
-</section>
-
-<div class="grade-common"><p>온도와 가압력은 제조 공정값입니다. 사용 가능 온도나 수명을 뜻하지 않습니다.</p><p><b>공통 사양</b> 1200×800 이하 · 36mm · PVC 엣지밴딩</p><p>표시 가격은 부가세 제외 기준입니다.<br>배송비·추가 옵션은 상담 후 최종 견적에 안내합니다.</p></div><p class="small grade-case-note">사진은 실제 제작 사례입니다. 사진 속 다리·의자·기기 등 구성품의 포함 여부와 비용은 상담 시 확인합니다.</p>
-<div class="quality-split-actions" role="group" aria-label="등급별 예상견적"><button type="button" class="quality-card-button" data-select-grade="basic">기본형 견적 보기</button><button type="button" class="quality-card-button" data-select-grade="middle">중급형 견적 보기</button><button type="button" class="quality-card-button" data-select-grade="premium" id="premium-grade">고급형 견적 보기</button></div></div></div><script>
-(function(){
-const root=document.querySelector('#grades .mg-grade-content');
-const panel=root.querySelector('#mg-zoom'),photo=root.querySelector('#mg-zoom-image'),close=root.querySelector('#mg-zoom-close');
-const records=[{name:'기본형(스탠다드)',price:'59,000',temp:'180℃',force:'150 ton'},{name:'중급형(프로)',price:'89,000',temp:'190℃',force:'200 ton'},{name:'고급형(시그니처)',price:'129,000',temp:'200℃',force:'400 ton'}];
-const explanations=[{"subtitle":"기본형(스탠다드)","description":"1200×800 이하 기준 59,000원부터입니다. 상판 압착 공정은 180℃·150 ton입니다. 사진에서 상판 무늬와 테두리 마감, 다리 모양을 살펴보세요. 사진 속 옵션의 포함 여부는 견적에서 확인해주세요."},{"subtitle":"중급형(프로)","description":"1200×800 이하 기준 89,000원부터입니다. 중밀도 MDF·E1 등급 속자재에 표면 방수·방염 처리를 하고, 상판 압착 공정은 190℃·200 ton입니다. 사진에서 상판과 테두리 마감을 살펴보고, 원하는 무늬와 크기로 견적을 받아보세요."},{"subtitle":"고급형(시그니처)","description":"1200×800 이하 기준 129,000원부터입니다. 고밀도 MDF·E0 등급 속자재에 표면 방수·방염 처리를 하고, 상판 압착 공정은 200℃·400 ton입니다. 사진에서 상판과 테두리, 다리 모양을 확인해주세요. 사진 속 구성과 선택한 옵션에 따라 최종 금액은 달라집니다."}];
-const triggers=Array.from(root.querySelectorAll('[data-grade-zoom]'));
-let opener=null;
-triggers.forEach(button=>button.addEventListener('click',()=>{
-const i=Number(button.dataset.gradeZoom),record=records[i];
-opener=button;
-root.querySelector("#mg-description-subtitle").textContent="테이블 설명 :";
-root.querySelector("#mg-description-text").textContent=explanations[i].description;
-photo.src=root.querySelector('.grade-photo[data-grade-photo="'+i+'"]').src;
-photo.alt=record.name+' 실제 제품 확대 사진';
-root.querySelector('#mg-zoom-title').textContent=record.name;
-root.querySelector('#mg-zoom-price').textContent=record.price+'원부터';
-root.querySelector('#mg-zoom-legs').hidden=true;
-root.querySelector('#mg-zoom-temp').textContent=record.temp;
-root.querySelector('#mg-zoom-force').textContent=record.force;
-triggers.forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.gradeZoom===String(i))));
-panel.hidden=false;
-close.focus({preventScroll:true});
-const header=document.querySelector('.site-header');const offset=(header?header.getBoundingClientRect().height:0)+12;window.scrollTo({top:Math.max(0,panel.getBoundingClientRect().top+window.scrollY-offset),behavior:'instant'});
-}));
-function hide(){panel.hidden=true;triggers.forEach(b=>b.setAttribute('aria-expanded','false'));if(opener){opener.focus({preventScroll:true});opener.scrollIntoView({block:'center',behavior:'instant'});}}
-close.addEventListener('click',hide);
-panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();hide();}});
-})();
-</script></section>
+tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.chairTab);});});if(allBtn)allBtn.addEventListener('click',function(){setTimeout(function(){show(cur);},0);});show('wood');})();</script></section></div><section class="grades" id="grades" aria-labelledby="grades-heading"><link rel="stylesheet" href="/grade-show.css?v=20261226-1"><div class="wrap"><div class="gx" data-grade-release="20261226-1"><h2 id="grades-heading">우리 매장에는<br>어떤 등급이 맞을까요?</h2>
+<section class="gx-stage" aria-label="등급 비교 그림"><div class="gx-cap"><b id="gx-ct"></b><span id="gx-cs"></span><button type="button" id="gx-snd" aria-pressed="false">🔊 설명 들으며 보기</button></div>
+<svg id="gx-v" viewBox="0 0 1080 700" role="img"></svg>
+<div class="gx-steps" id="gx-steps"><button type="button" data-s="0" id="gx-s0"><i></i>속자재</button><button type="button" data-s="1" id="gx-s1"><i></i>누르는 힘</button><button type="button" data-s="2" id="gx-s2"><i></i>고급형</button><button type="button" data-s="3" id="gx-s3"><i></i>가격</button><button type="button" id="gx-re" aria-label="처음부터 다시 보기">↻</button></div></section>
+<p class="gx-day">중급형에서 고급형으로, 테이블당 +40,000원<b>1년 쓰면 하루 약 110원</b></p>
+<div class="gx-cards"><article class="gx-card"><img src="/images/grades/show-basic-20261226.webp" alt="기본형 테이블 실제 제작 사진" width="480" height="640" loading="lazy" decoding="async"><div><h3>기본형<br><small>스탠다드</small></h3><strong>59,000<em> 원부터</em></strong><p><b>초기 비용을 가장 줄일 때</b></p><p>LPM 압착 상판<br>36mm 테두리 · PVC 엣지</p></div><button type="button" data-select-grade="basic" aria-label="기본형 견적 보기">견적 보기</button></article><article class="gx-card"><img src="/images/grades/show-middle-20261226.webp" alt="중급형 테이블 실제 제작 사진" width="480" height="640" loading="lazy" decoding="async"><div><h3>중급형<br><small>프로 · BEST</small></h3><strong>89,000<em> 원부터</em></strong><p><b>카페·분식처럼 불을 안 쓰는 매장</b></p><p>중밀도 MDF · E1<br>표면 방수 · 방염</p></div><button type="button" data-select-grade="middle" aria-label="중급형 견적 보기">견적 보기</button></article><article class="gx-card"><img src="/images/grades/show-premium-20261226.webp" alt="고급형 테이블 실제 제작 사진" width="480" height="640" loading="lazy" decoding="async"><div><h3>고급형<br><small>시그니처</small></h3><strong>129,000<em> 원부터</em></strong><p><b>불판·화로를 쓰는 매장</b></p><p>고밀도 MDF · E0<br>표면 방수 · 방염</p><p>월 10팀 한정 제작</p></div><button type="button" data-select-grade="premium" id=premium-grade aria-label="고급형 견적 보기">견적 보기</button></article></div>
+<audio id="gx-au" src="/audio/grade-guide-20261226.mp3" preload="none"></audio>
+<section class="gx-good"><h3>고급형이 불판 매장에 맞는 이유</h3><ul><li><b>열기에 더 강한 구성</b>고밀도 속자재를 400톤으로 눌러 만들어요.</li><li><b>색이 잘 변하지 않는 표면</b>LPM 무늬지는 빛에 의한 변색이 적어요.</li><li><b>기름때가 잘 닦여요</b>기름이 잘 스며들지 않아 끈적임이 남기 전에 닦아내기 쉬워요.</li></ul><p>뜨거운 냄비나 불판을 그대로 올리면 표면이 상할 수 있으니 받침을 써 주세요.</p></section>
+<p class="gx-note">가격은 1200×800 이하 1개 기준이며 부가세·배송비·의자·수저통은 별도입니다. 공통 사양은 36mm 테두리와 PVC 엣지입니다. 압착 온도와 힘은 만들 때의 설정값이며, 사용 가능 온도나 수명을 뜻하지 않습니다. 사진은 실제 제작 사례이고, 사진 속 의자·기기 포함 여부는 상담 때 확인합니다.</p><div id="gx-msg" role="status" hidden></div></div></div><script src="/grade-show.js?v=20261226-1" defer></script></section>
 
 
 <div class="legacy-home review-priority"><section class="customerReviews" id="customer-reviews" aria-labelledby="customer-reviews-title"><div class="customerReviewsHead"><div><p class="reviewEyebrow">사장님이 직접 남긴 후기</p><h2 id="customer-reviews-title">먼저 써본 사장님들의<br>이야기를 들어보세요.</h2></div><p>매장에 놓인 모습부터 사용한 느낌까지. <a href="/reviews/" class="rv-all" style="color:#9a7426;font-weight:700;white-space:nowrap">후기 전문 모아보기 →</a></p></div></section></div>

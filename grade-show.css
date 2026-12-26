@@ -1,0 +1,45 @@
+#grades .gx{--g:#28503c;--d:#17352a;--gold:#d7a72d;--ink:#1f2b26;--mut:#5b665f;max-width:860px;margin:0 auto;color:var(--ink);word-break:keep-all;text-align:left}
+#grades .gx *{box-sizing:border-box;min-width:0}
+#grades .gx [hidden]{display:none!important}
+#grades .gx button{font:inherit;cursor:pointer}
+#grades .gx button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#grades .gx h2{font-size:clamp(27px,6vw,38px);line-height:1.25;letter-spacing:-.03em;color:var(--g);margin:0 0 18px;text-wrap:balance}
+#grades .gx .gx-stage{background:var(--g);border-radius:14px;overflow:hidden}
+#grades .gx .gx-cap{padding:20px 18px 14px;color:#fff}
+#grades .gx .gx-cap b{display:block;font-size:clamp(23px,5.6vw,34px);line-height:1.25;letter-spacing:-.03em}
+#grades .gx .gx-cap span{font-size:14px;color:#e4ece6}
+#grades .gx svg{display:block;width:100%;background:#fffdf8}
+#grades .gx svg text{font-family:inherit;text-anchor:middle;letter-spacing:-.03em}
+#grades .gx .gx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 44px}
+#grades .gx .gx-steps button{padding:0 2px;letter-spacing:-.03em;min-height:50px;border:0;background:none;color:#fff;font-size:15px;position:relative}
+#grades .gx .gx-steps [aria-pressed=true]{background:var(--d);font-weight:700}
+#grades .gx .gx-steps i{position:absolute;left:0;top:0;height:3px;background:var(--gold);width:0}
+#grades .gx .gx-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+#grades .gx .gx-card{background:#fffdf8;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+#grades .gx .gx-card img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+#grades .gx .gx-card div{padding:10px 9px 0;flex:1}
+#grades .gx .gx-card h3{margin:0;font-size:17px;line-height:1.3;color:var(--g)}
+#grades .gx .gx-card small{font-size:13px;color:var(--mut);font-weight:500}
+#grades .gx .gx-card strong{display:block;font-size:clamp(20px,5.4vw,28px);letter-spacing:-.04em;line-height:1.25;margin:5px 0}
+#grades .gx .gx-card strong em{font:500 13px Pretendard,sans-serif;letter-spacing:0}
+#grades .gx .gx-card p{margin:0 0 5px;font-size:13px;line-height:1.45;color:var(--mut)}
+#grades .gx .gx-card p b{color:var(--ink)}
+#grades .gx .gx-card button{margin:8px;min-height:46px;border-radius:8px;border:1px solid var(--g);background:#fff;color:var(--g);font-weight:700;font-size:14px}
+#grades .gx .gx-card:last-child button{background:var(--g);color:#fff}
+#grades .gx .gx-day{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:#fffdf8;text-align:center;font-size:15px;color:var(--mut)}
+#grades .gx .gx-day b{display:block;font-size:clamp(22px,5.6vw,30px);line-height:1.3;letter-spacing:-.03em;color:#805800}
+#grades .gx #gx-snd{display:block;width:100%;min-height:50px;margin-top:14px;border:0;border-radius:10px;background:var(--gold);color:var(--d);font-weight:800;font-size:17px}
+#grades .gx #gx-snd[aria-pressed=true]{background:#fff}
+#grades .gx .gx-good{margin-top:10px;background:var(--g);color:#fff;border-radius:12px;padding:20px 18px}
+#grades .gx .gx-good h3{margin:0 0 12px;font-size:21px;line-height:1.3;letter-spacing:-.03em}
+#grades .gx .gx-good ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+#grades .gx .gx-good li{font-size:15px;color:#e4ece6}
+#grades .gx .gx-good b{display:block;font-size:17px;color:#f3d27a}
+#grades .gx .gx-good p{margin:14px 0 0;font-size:14px;color:#e4ece6}
+#grades .gx .gx-note{font-size:13px;color:var(--mut);margin:14px 2px 0}
+#grades .gx #gx-msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--d);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px}
+@media(max-width:600px){#grades .gx{margin:0 -28px}}
+#grades .gx button{font-family:inherit;cursor:pointer;text-align:center}
+#grades .gx p,#grades .gx b,#grades .gx strong{word-break:keep-all}
+#grades .gx .gx-card img{height:auto}
+@media(prefers-reduced-motion:reduce){#grades .gx *{transition:none}}
