@@ -55,7 +55,7 @@
   </div><div class="qb-qty" role="group" aria-label="테이블 수량"><button type="button" data-qb="minus" aria-label="수량 줄이기">−</button><output data-qb="qty" aria-live="polite"></output><button type="button" data-qb="plus" aria-label="수량 늘리기">+</button></div></div>
   <div class="qb-step"><h3>추가 옵션</h3>
    <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 ${won(SPOON)} (부가세 별도)</span></span><span class="p" data-qb="spoonP"></span></label>
-   <p class="qb-pick qb-free">✔ 불판·인덕션 타공은 <b>무료</b>예요. 쓰실 기기 모델만 상담 때 알려주세요.</p></div>
+   <p class="qb-pick qb-free">✔ <b>상판 타공은 무료입니다.</b> 불판·인덕션·로스터 등 사용하실 기기의 모델명을 알려주세요.</p></div>
   <div class="qb-step"><h3>오픈 예정일 <em>선택</em></h3>
    <label class="qb-date"><input type="date" data-qb="open" aria-label="오픈 예정일"></label>
    <p class="qb-sched" data-qb="sched" aria-live="polite">날짜를 넣으면 언제까지 사양을 정하면 되는지 알려드려요.</p></div>
@@ -63,7 +63,7 @@
   <div class="qb-sum">
    <div class="qb-tag" data-qb="tag"><small>예상 금액 · 부가세 포함</small><b data-qb="total"></b>
     <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd><dt>수저통</dt><dd data-qb="sSpoon"></dd></dl><div class="qb-cmp" data-qb="cmp"></div><div class="qb-ev" data-qb="ev" hidden></div></div>
-   <div><p class="qb-note">배송비, 다리 형태, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
+   <div><p class="qb-note"><b>상판 타공 무료</b> · 의자, 배송비, 다리 형태에 따른 추가 비용은 견적서에 따로 안내합니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
   </div>`;
  sec.prepend(box);sec.classList.add('qb-on');
  const bar=document.createElement('div');bar.className='qb-bar';bar.setAttribute('aria-hidden','true');

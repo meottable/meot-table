@@ -208,7 +208,7 @@
  function quoteText(){
   const lines=quoteRows().map(([label,value])=>label+': '+value);
   if(state.grade==='premium'&&prices.premium.price===89000)lines.push('고객감사제는 12/28~1/10 계약금 입금 기준입니다.');
-  return ['[멋:테이블 견적 상담]',...lines,'의자·배송비·기타 옵션 별도'].join('\n');
+  return ['[멋:테이블 견적 상담]',...lines,'상판 타공 무료 · 의자·배송비·기타 유료 옵션 별도'].join('\n');
  }
  try{
   const saved=JSON.parse(sessionStorage.getItem('meot_product_quote_v1')||'null');
