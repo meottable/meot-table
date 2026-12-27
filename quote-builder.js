@@ -144,9 +144,9 @@
    const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
   }else if(EVN){
    const d=(P.middle[st.size]-P.basic[st.size]);let t;
-   if(st.grade==='premium')t='<b>신년 오픈 지원 적용 중</b> 고급형을 중급형 가격으로 계산했어요 — 개당 '+won(P.middle[st.size])+'. 12/28~1/10 계약금 입금 기준.';
-   else if(st.grade==='middle')t='<b>신년 오픈 지원</b> 같은 금액으로 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
-   else t='<b>신년 오픈 지원</b> 개당 '+won(d)+'만 더하면 고급형(시그니처)으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
+   if(st.grade==='premium')t='<b>고객감사제 적용 중</b> 고급형을 중급형 가격으로 계산했어요 — 개당 '+won(P.middle[st.size])+'. 12/28~1/10 계약금 입금 기준.';
+   else if(st.grade==='middle')t='<b>고객감사제</b> 같은 금액으로 <b>고급형(시그니처)</b>으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
+   else t='<b>고객감사제</b> 개당 '+won(d)+'만 더하면 고급형(시그니처)으로 만들 수 있어요. 12/28~1/10 계약금 입금 기준.';
    ev.innerHTML=t+'<button type="button" class="qb-ev-btn" data-qb-ev>고급형으로 바꿔 보기</button>';ev.hidden=false;
    const eb=ev.querySelector('[data-qb-ev]');if(st.grade==='premium')eb.remove();else eb.onclick=()=>{st.grade='premium';sync();};
   }else ev.hidden=true;
