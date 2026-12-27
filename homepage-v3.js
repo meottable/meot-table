@@ -105,6 +105,13 @@
   q(kind==='chair'?'#quote-chair':'#quote-top').append(option);
   el.setAttribute('aria-label',name+' 선택하고 견적 보기');
  });
+ // Register photo references for quote restoration without counting them as new catalogue products.
+ qa('#mt-top-compare [data-mt-quote]').forEach(el=>{
+  const name=el.dataset.mtQuote;
+  if(!name||catalog.top.some(t=>t.name===name))return;
+  catalog.top.push({name,el});
+  q('#quote-top').add(new Option(name,name));
+ });
  const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};if((location.search.indexOf('evpreview')>-1||(Date.now()>=Date.parse('2026-12-28T00:00:00+09:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+09:00')))){sizePrices.premium=sizePrices.middle.slice();prices.premium.price=89000;prices.premium.name='고급형(시그니처) · 고객감사제(중급형 가격)';}
  function tableUnitPrice(grade,width,depth){
   if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>800)return null;
@@ -177,6 +184,7 @@
   const kind=el.closest('#chairs')?'chair':'top',item=catalog[kind].find(x=>x.el===el);
   if(!item)return;state[kind]=item.name;q(kind==='chair'?'#quote-chair':'#quote-top').value=item.name;
   if(kind==='chair')q('#estimate-chair').checked=true;
+  if(kind==='top')q('#quote-top').dispatchEvent(new Event('change',{bubbles:true}));
   qa('dialog[open]').forEach(d=>d.close());renderEstimate();scrollToSection(q('#estimate'));
  }
  function quoteSummary(){

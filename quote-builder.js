@@ -43,6 +43,7 @@
  box.innerHTML=`
   <h2>견적, 직접 맞춰보세요</h2>
   <p class="qb-lead">고르는 대로 금액이 바로 바뀝니다. 다 고르면 그 구성 그대로 카카오톡으로 보내실 수 있어요.</p>
+  <div class="mt-top-picked" hidden><span>선택한 상판 <b data-qb="currentTop"></b></span><a href="#design">변경</a></div>
   <div class="qb-step"><h3>상판 무늬 <em>${tops.length}종</em></h3><p class="qb-pick">선택: <b data-qb="pickTop"></b></p><div class="qb-sw" data-qb="tops"></div><button type="button" class="qb-more" data-qb="more"></button></div>
   <div class="qb-step"><h3>등급</h3><div class="qb-opts">
    <label class="qb-opt"><input type="radio" name="qb-grade" value="basic"><span><span class="n">기본형<em class="alias-i">스탠다드</em></span><span class="s">압착 180℃ · 가압력 150톤</span></span><span class="p">59,000<small>원부터</small></span></label>
@@ -112,6 +113,8 @@
   $('barTotal').textContent=won(total);
   $('pickTop').textContent=st.top||'아직 안 골랐어요 (상담 때 골라도 돼요)';
   $('pickChair').textContent=st.chair||'선택 안 함';
+  $('currentTop').textContent=st.top;
+  $('currentTop').closest('.mt-top-picked').hidden=!st.top;
   $('sTop').textContent=st.top||'상담 후 결정';
   $('sGrade').textContent=GN[st.grade];
   $('sSize').textContent=SN[st.size]+' × '+st.qty+'개';
@@ -158,6 +161,10 @@
 
  // Picks made elsewhere on the page (design/chair cards, grade table) land in the legacy form; pull them in.
  function pull(){readLegacy();drawTops();drawChairs();render();}
+ q('#quote-top').addEventListener('change',e=>{
+  if(st.top===e.target.value)return;
+  st.top=e.target.value;drawTops();render();
+ });
  new IntersectionObserver(es=>es.forEach(e=>{
   bar.classList.toggle('show',e.isIntersecting);
   if(e.isIntersecting)pull();
