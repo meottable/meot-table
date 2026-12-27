@@ -11,8 +11,8 @@
   const kstDay = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   try { if (!preview && localStorage.getItem(key) === kstDay()) return; } catch (_) {}
   const img = new Image();
-  img.src = '/images/customer-appreciation-20261227.webp';
-  img.alt = '멋:테이블 고객감사제. 사장님들이 가장 좋아하셨던 혜택이 돌아왔어요. 중급형 가격 그대로 고급형 무료 업그레이드. 12월 28일 월요일부터 1월 10일 일요일까지, 단 2주간. 기간 내 계약금 입금 기준. 업그레이드 견적 보기.';
+  img.src = '/images/customer-appreciation-20261227-price.webp';
+  img.alt = '멋:테이블 고객감사제. 사장님들이 가장 좋아하셨던 혜택이 돌아왔어요. 중급형 가격 그대로 고급형 무료 업그레이드. 고급형 정상가 129,000원에서 고객감사제 가격 89,000원. 1200×800 이하 1개 기준, 부가세 별도. 12월 28일 월요일부터 1월 10일 일요일까지, 단 2주간. 기간 내 계약금 입금 기준. 업그레이드 견적 보기.';
   img.width = 1122; img.height = 1402;
   const style = document.createElement('style');
   style.textContent = `

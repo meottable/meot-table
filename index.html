@@ -607,7 +607,7 @@ tabs.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.ch
 function find(t){var hs=document.querySelectorAll('#all-portfolio-cases .portfolioCase h3');for(var i=0;i<hs.length;i++)if(hs[i].textContent.trim()===t)return hs[i].closest('.portfolioCase');return null}
 document.querySelectorAll('[data-open-case]').forEach(function(a){a.addEventListener('click',function(e){var art=find(a.dataset.openCase);if(!art||!d.showModal)return;e.preventDefault();body.innerHTML='';var c=art.cloneNode(true);c.removeAttribute('data-case-id');c.querySelectorAll('img').forEach(function(i){i.loading='eager'});body.appendChild(c);d.showModal();d.scrollTop=0;});});
 d.querySelector('.cd-x').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});})();</script>
-<script src="/customer-appreciation-20261227.js?v=1" defer></script>
+<script src="/customer-appreciation-20261227.js?v=2" defer></script>
 </body>
 </html>
 
