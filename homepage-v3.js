@@ -105,6 +105,13 @@
   q(kind==='chair'?'#quote-chair':'#quote-top').append(option);
   el.setAttribute('aria-label',name+' 선택하고 견적 보기');
  });
+ // Register photo references for quote restoration without counting them as new catalogue products.
+ qa('#mt-top-compare [data-mt-quote]').forEach(el=>{
+  const name=el.dataset.mtQuote;
+  if(!name||catalog.top.some(t=>t.name===name))return;
+  catalog.top.push({name,el});
+  q('#quote-top').add(new Option(name,name));
+ });
  const sizePrices={basic:[59000,110000,145000],middle:[89000,150000,185000],premium:[129000,180000,220000]};if((location.search.indexOf('evpreview')>-1||(Date.now()>=Date.parse('2026-12-28T00:00:00+09:00')&&Date.now()<Date.parse('2027-01-11T00:00:00+09:00')))){sizePrices.premium=sizePrices.middle.slice();prices.premium.price=89000;prices.premium.name='고급형(시그니처) · 고객감사제(중급형 가격)';}
  function tableUnitPrice(grade,width,depth){
   if(!sizePrices[grade]||!Number.isInteger(width)||!Number.isInteger(depth)||width<100||width>10000||depth<100||depth>800)return null;
@@ -122,10 +129,12 @@
   const [width,depth]=size==='custom'?[Number(q('#quote-width').value),Number(q('#quote-depth').value)]:size.split('×').map(Number);
   const unit=tableUnitPrice(state.grade,width,depth);
   const valid=Number.isInteger(qty)&&qty>=1&&qty<=999;
-  const supply=unit!==null&&valid?unit*qty:null;
+  const spoon=q('#estimate-cutlery').value==='yes';
+  const extra=spoon&&valid?Number(q('#estimate-cutlery option[value="yes"]')?.dataset.unit || 28000)*qty:0;
+  const supply=unit!==null&&valid?unit*qty+extra:null;
   return {top:state.top||'상담 후 결정',chair:q('#estimate-chair').checked?(state.chair||'상담 후 결정'):'미포함',chairQty:q('#quote-chair-quantity').value,
-   size:size==='custom'?(q('#quote-width').value||'미정')+'×'+(q('#quote-depth').value||'미정'):size==='undecided'?'상담 후 결정':(q('#quote-size').selectedOptions[0].dataset.sizeLabel+' / 세로 800 mm 이하'),
-   qty,cutlery:q('#estimate-cutlery').selectedOptions[0].textContent,delivery:q('#quote-delivery').value||'상담 후 결정',supply,total:supply===null?null:Math.round(supply*1.1)};
+   size:size==='custom'?(q('#quote-width').value||'미정')+'×'+(q('#quote-depth').value||'미정'):size==='undecided'?'상담 후 결정':(q('#quote-size').selectedOptions[0].dataset.sizeLabel+' / 세로 800mm 이하'),
+   qty,cutlery:spoon?qty+'개 · '+won(Math.round(extra*1.1))+' (부가세 포함)':q('#estimate-cutlery').selectedOptions[0].textContent,delivery:q('#quote-delivery').value||'상담 후 결정',supply,total:supply===null?null:Math.round(supply*1.1)};
  }
  function saveConfiguration(){
   // Store only product choices, never contact details; preserve choices after returning from Kakao.
@@ -171,35 +180,74 @@
  ['quote-size','quote-width','quote-depth','quote-chair-quantity','estimate-cutlery','quote-delivery'].forEach(id=>q('#'+id).addEventListener('input',renderEstimate));
  q('#quote-chair-quantity').addEventListener('input',()=>{chairQtyTouched=true;});
  q('#quote-top').addEventListener('change',()=>{state.top=q('#quote-top').value;renderEstimate();});
- q('#quote-chair').addEventListener('change',()=>{state.chair=q('#quote-chair').value;q('#estimate-chair').checked=!!state.chair;renderEstimate();});
+ q('#quote-chair').addEventListener('change',()=>{state.chair=q('#quote-chair').value;q('#estimate-chair').checked=!!state.chair;syncChairQty();renderEstimate();});
  q('#estimate-chair').addEventListener('change',()=>{if(!q('#estimate-chair').checked){state.chair='';q('#quote-chair').value='';}else syncChairQty();renderEstimate();});
  function selectProduct(el){
   const kind=el.closest('#chairs')?'chair':'top',item=catalog[kind].find(x=>x.el===el);
-  if(!item)return;state[kind]=item.name;q(kind==='chair'?'#quote-chair':'#quote-top').value=item.name;
-  if(kind==='chair')q('#estimate-chair').checked=true;
+  if(!item)return;
+  if(kind==='top' && el.dispatchEvent(new CustomEvent('meot:preview',{cancelable:true}))===false)return;
+  state[kind]=item.name;q(kind==='chair'?'#quote-chair':'#quote-top').value=item.name;
+  if(kind==='chair'){q('#estimate-chair').checked=true;syncChairQty();}
+  if(kind==='top')q('#quote-top').dispatchEvent(new Event('change',{bubbles:true}));
   qa('dialog[open]').forEach(d=>d.close());renderEstimate();scrollToSection(q('#estimate'));
  }
- function quoteSummary(){
-  const c=config(),rows=[['상판 디자인',c.top],['제작 등급',prices[state.grade].name],['테이블 규격·수량',c.size+' / '+c.qty+'개'],['수저통',c.cutlery],['의자',c.chair+(c.chair==='미포함'?'':' / '+c.chairQty+'개')],['희망 납품일',c.delivery],['테이블 기준 예상금액',c.total===null?'상담 후 안내':won(c.total)+' (부가세 포함)']];
-  return rows.map(([label,value])=>'<div class="summary-row"><span>'+label+'</span><strong>'+escapeHtml(value)+'</strong></div>').join('');
+ // Keep the phone preview, Kakao clipboard and estimated total in agreement.
+ function quoteRows(){
+  const c=config();
+  const opening=q('#estimate').classList.contains('qb-on');
+  return [
+   ['상판 디자인',c.top],['제작 등급',prices[state.grade].name],['규격·수량',c.size+' / '+c.qty+'개'],
+   ['수저통',c.cutlery],['의자',c.chair+(c.chair==='미포함'?'':' / '+c.chairQty+'개')],
+   [opening?'오픈 예정일':'희망 납품일',c.delivery],
+   ['예상 합계',c.total===null?'상담 후 안내':won(c.total)+' (부가세 포함)']
+  ];
  }
- function quoteText(){const c=config();return ['[멋:테이블 견적 상담]','상판: '+c.top,'제작 등급: '+prices[state.grade].name,'테이블: '+c.size+' / '+c.qty+'개','수저통: '+c.cutlery,'의자: '+c.chair+(c.chair==='미포함'?'':' / '+c.chairQty+'개'),'희망 납품일: '+c.delivery,'테이블 기준 예상금액: '+(c.total===null?'상담 후 안내':won(c.total)+' (부가세 포함)')].join('\n');}
+ function quoteSummary(){
+  return quoteRows().map(([label,value])=>'<div class="summary-row"><span>'+label+'</span><strong>'+escapeHtml(value)+'</strong></div>').join('');
+ }
+ function quoteText(){
+  const lines=quoteRows().map(([label,value])=>label+': '+value);
+  if(state.grade==='premium'&&prices.premium.price===89000)lines.push('고객감사제는 12/28~1/10 계약금 입금 기준입니다.');
+  return ['[멋:테이블 견적 상담]',...lines,'상판 타공 무료 · 의자·배송비·기타 유료 옵션 별도'].join('\n');
+ }
  try{
   const saved=JSON.parse(sessionStorage.getItem('meot_product_quote_v1')||'null');
   if(saved){if(prices[saved.grade])state.grade=saved.grade;
-   ['top','chair'].forEach(kind=>{if(catalog[kind].some(x=>x.name===saved[kind])){state[kind]=saved[kind];q('#quote-'+kind).value=saved[kind];}});
+   ['top','chair'].forEach(kind=>{if(catalog[kind].some(x=>x.name===saved[kind])||(kind==='chair'&&['목재 의자','철재 의자'].includes(saved.chair))){state[kind]=saved[kind];q('#quote-'+kind).value=saved[kind];}});
    for(const id of ['quantity','quote-size','quote-width','quote-depth','quote-chair-quantity','estimate-cutlery','quote-delivery'])if(typeof saved.fields?.[id]==='string')q('#'+id).value=saved.fields[id];
    if(!q('#quote-size').value)q('#quote-size').value='1200×800';if(!q('#estimate-cutlery').value)q('#estimate-cutlery').value='undecided';
-   q('#estimate-chair').checked=saved.includeChair!==false;state.quantity=Number(q('#quantity').value)||10;chairQtyTouched=q('#quote-chair-quantity').value!==String(state.quantity*4);
+   q('#estimate-chair').checked=saved.includeChair!==false&&!!state.chair;state.quantity=Number(q('#quantity').value)||10;chairQtyTouched=q('#estimate-chair').checked&&q('#quote-chair-quantity').value!==String(state.quantity*4);
   }
  }catch(_){}
  function openDialog(selector){qa('dialog[open]').forEach(d=>d.close());q(selector).showModal();}
  qa('[data-close]').forEach(el=>el.addEventListener('click',()=>el.closest('dialog').close()));
  qa('dialog').forEach(d=>d.addEventListener('click',event=>{if(event.target===d){const r=d.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)d.close();}}));
  q('#estimate-confirm').addEventListener('click',openKakaoQuote);
+ // Preserve quick chat for visitors who have made no choices.
+ let pickedQuote=false;
+ q('#estimate').addEventListener('click',e=>{
+  if(e.target.closest('.qb-opt,.qb-c,.qb-s,[data-g],[data-qb="plus"],[data-qb="minus"]'))pickedQuote=true;
+ });
+ function hasQuote(){
+  return pickedQuote||state.top||state.chair||state.grade!=='basic'||state.quantity!==10||
+    q('#quote-size').value!=='1200×800'||q('#estimate-cutlery').value!=='undecided'||q('#quote-delivery').value;
+ }
+ qa('.sticky-actions a[href*="pf.kakao.com"],.closing-actions a[href*="pf.kakao.com"],.nav-contact[href*="pf.kakao.com"]').forEach(link=>{
+  link.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!hasQuote())return;
+   e.preventDefault();
+   openKakaoQuote();
+  });
+ });
  let toastTimer;
  function toast(text){q('#toast').textContent=text;q('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>q('#toast').hidden=true,2800);}
- q('#copy-quote').addEventListener('click',()=>window.meotContactFlow.copyAndOpen({text:quoteText(),href:'https://pf.kakao.com/_BZeSX/chat',button:q('#copy-quote'),status:q('#quote-chat-status'),fallback:q('#quote-copy-fallback'),textarea:q('#quote-copy-text')}));
+ q('#copy-quote').addEventListener('click',()=>{
+  const text=quoteText(),fallback=q('#quote-copy-fallback'),textarea=q('#quote-copy-text');
+  if(!window.meotContactFlow?.copyAndOpen){
+   fallback.hidden=false;textarea.value=text;textarea.focus();textarea.select();return;
+  }
+  window.meotContactFlow.copyAndOpen({text,href:'https://pf.kakao.com/_BZeSX/chat',button:q('#copy-quote'),status:q('#quote-chat-status'),fallback,textarea});
+ });
  q('#menu-toggle').addEventListener('click',()=>{const expanded=q('#menu-toggle').getAttribute('aria-expanded')==='true';q('#menu-toggle').setAttribute('aria-expanded',String(!expanded));q('#menu-toggle').setAttribute('aria-label',expanded?'메뉴 열기':'메뉴 닫기');q('#mobile-nav').hidden=expanded;});
  qa('#mobile-nav a').forEach(a=>a.addEventListener('click',()=>{q('#mobile-nav').hidden=true;q('#menu-toggle').setAttribute('aria-expanded','false');q('#menu-toggle').setAttribute('aria-label','메뉴 열기');}));
 
@@ -246,6 +294,7 @@
   q('#quote-chat-status').textContent='';
   q('#quote-copy-fallback').hidden=true;
   openDialog('#estimate-dialog');
+  q('#estimate-dialog').scrollTop=0;
   window.meotAnalytics?.track('quote_kakao_open');
  }
  function openRequest(){

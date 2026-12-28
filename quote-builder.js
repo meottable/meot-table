@@ -15,7 +15,7 @@
  const cardImg=el=>{const im=el.querySelector('img');return im?(im.currentSrc||im.getAttribute('src')):'';};
  const tops=qa('#design [data-product]').map(el=>({n:cardName(el),img:cardImg(el)})).filter(x=>x.n);
  const chairs=qa('#chairs [data-product]').map(el=>({n:cardName(el),img:cardImg(el),c:el.dataset.cat||'',p:!!el.dataset.pick})).filter(x=>x.n);let ccat='pick';
- const st={top:'',grade:'basic',size:0,qty:10,chair:'',spoon:false,open:''};const SPOON=28000;
+ const st={top:'',grade:'basic',size:0,qty:10,chair:'',spoon:false,open:''};const SPOON=Number(q('#estimate-cutlery option[value="yes"]')?.dataset.unit || 28000);
 
  function readLegacy(){
   st.top=q('#quote-top').value||'';
@@ -34,7 +34,7 @@
   const c=q('#quote-chair'),ec=q('#estimate-chair');
   if(c.value!==st.chair){c.value=st.chair;fire(c,'change');}
   if(ec.checked!==!!st.chair){ec.checked=!!st.chair;fire(ec,'change');}
-  const cu=q('#estimate-cutlery'),cv=st.spoon?'yes':'undecided';if(cu.value!==cv&&!(cu.value==='no'&&!st.spoon)){cu.value=cv;fire(cu,'change');}
+  const cu=q('#estimate-cutlery'),cv=st.spoon?'yes':'undecided';if(cu.value!==cv&&!(cu.value==='no'&&!st.spoon)){cu.value=cv;fire(cu,'input');fire(cu,'change');}
   const dl=q('#quote-delivery');if(dl.value!==st.open){dl.value=st.open;fire(dl,'input');fire(dl,'change');}
  }
 
@@ -43,6 +43,7 @@
  box.innerHTML=`
   <h2>견적, 직접 맞춰보세요</h2>
   <p class="qb-lead">고르는 대로 금액이 바로 바뀝니다. 다 고르면 그 구성 그대로 카카오톡으로 보내실 수 있어요.</p>
+  <div class="mt-top-picked" hidden><span>선택한 상판 <b data-qb="currentTop"></b></span><button type="button" id="mt-view-selected" hidden aria-haspopup="dialog" aria-controls="mt-top-dialog">매장 적용 보기</button><a href="#design">변경</a></div>
   <div class="qb-step"><h3>상판 무늬 <em>${tops.length}종</em></h3><p class="qb-pick">선택: <b data-qb="pickTop"></b></p><div class="qb-sw" data-qb="tops"></div><button type="button" class="qb-more" data-qb="more"></button></div>
   <div class="qb-step"><h3>등급</h3><div class="qb-opts">
    <label class="qb-opt"><input type="radio" name="qb-grade" value="basic"><span><span class="n">기본형<em class="alias-i">스탠다드</em></span><span class="s">압착 180℃ · 가압력 150톤</span></span><span class="p">59,000<small>원부터</small></span></label>
@@ -53,8 +54,8 @@
    ${SN.map((n,i)=>`<label class="qb-opt"><input type="radio" name="qb-size" value="${i}"><span><span class="n">${n}</span><span class="s">${['2~4인석','4~6인석','단체석'][i]}</span></span><span class="p" data-qb-sp="${i}"></span></label>`).join('')}
   </div><div class="qb-qty" role="group" aria-label="테이블 수량"><button type="button" data-qb="minus" aria-label="수량 줄이기">−</button><output data-qb="qty" aria-live="polite"></output><button type="button" data-qb="plus" aria-label="수량 늘리기">+</button></div></div>
   <div class="qb-step"><h3>추가 옵션</h3>
-   <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 28,000원</span></span><span class="p" data-qb="spoonP"></span></label>
-   <p class="qb-pick qb-free">✔ 불판·인덕션 타공은 <b>무료</b>예요. 쓰실 기기 모델만 상담 때 알려주세요.</p></div>
+   <label class="qb-opt qb-chk"><input type="checkbox" data-qb="spoon"><span><span class="n">수저통 추가</span><span class="s">테이블당 1개 · 개당 ${won(SPOON)} (부가세 별도)</span></span><span class="p" data-qb="spoonP"></span></label>
+   <p class="qb-pick qb-free">✔ <b>상판 타공은 무료입니다.</b> 불판·인덕션·로스터 등 사용하실 기기의 모델명을 알려주세요.</p></div>
   <div class="qb-step"><h3>오픈 예정일 <em>선택</em></h3>
    <label class="qb-date"><input type="date" data-qb="open" aria-label="오픈 예정일"></label>
    <p class="qb-sched" data-qb="sched" aria-live="polite">날짜를 넣으면 언제까지 사양을 정하면 되는지 알려드려요.</p></div>
@@ -62,7 +63,7 @@
   <div class="qb-sum">
    <div class="qb-tag" data-qb="tag"><small>예상 금액 · 부가세 포함</small><b data-qb="total"></b>
     <dl><dt>상판</dt><dd data-qb="sTop"></dd><dt>등급</dt><dd data-qb="sGrade"></dd><dt>규격</dt><dd data-qb="sSize"></dd><dt>의자</dt><dd data-qb="sChair"></dd><dt>공급가</dt><dd data-qb="sSupply"></dd><dt>수저통</dt><dd data-qb="sSpoon"></dd></dl><div class="qb-cmp" data-qb="cmp"></div><div class="qb-ev" data-qb="ev" hidden></div></div>
-   <div><p class="qb-note">배송비, 다리 형태, 의자 금액은 견적서에 항목별로 따로 적어드립니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
+   <div><p class="qb-note"><b>상판 타공 무료</b> · 의자, 배송비, 다리 형태에 따른 추가 비용은 견적서에 따로 안내합니다. 최종 금액은 상담 후 확정됩니다.</p><button type="button" class="qb-send" data-qb="send">이 구성으로 카카오톡 견적 받기</button><button type="button" class="qb-sms" data-qb="sms">카톡이 부담되면? 번호만 남기고 견적 받기</button><p class="qb-get">상담하면 받는 것: 매장에 맞춘 크기·배치 제안 · 항목별 견적서 · 상권분석 보고서(테이블 제작 고객 무료)</p></div>
   </div>`;
  sec.prepend(box);sec.classList.add('qb-on');
  const bar=document.createElement('div');bar.className='qb-bar';bar.setAttribute('aria-hidden','true');
@@ -112,6 +113,8 @@
   $('barTotal').textContent=won(total);
   $('pickTop').textContent=st.top||'아직 안 골랐어요 (상담 때 골라도 돼요)';
   $('pickChair').textContent=st.chair||'선택 안 함';
+  $('currentTop').textContent=st.top;
+  $('currentTop').closest('.mt-top-picked').hidden=!st.top;
   $('sTop').textContent=st.top||'상담 후 결정';
   $('sGrade').textContent=GN[st.grade];
   $('sSize').textContent=SN[st.size]+' × '+st.qty+'개';
@@ -158,6 +161,10 @@
 
  // Picks made elsewhere on the page (design/chair cards, grade table) land in the legacy form; pull them in.
  function pull(){readLegacy();drawTops();drawChairs();render();}
+ q('#quote-top').addEventListener('change',e=>{
+  if(st.top===e.target.value)return;
+  st.top=e.target.value;drawTops();render();
+ });
  new IntersectionObserver(es=>es.forEach(e=>{
   bar.classList.toggle('show',e.isIntersecting);
   if(e.isIntersecting)pull();
