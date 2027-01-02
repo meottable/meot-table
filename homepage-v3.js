@@ -241,12 +241,30 @@
  });
  let toastTimer;
  function toast(text){q('#toast').textContent=text;q('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>q('#toast').hidden=true,2800);}
+ // Optional phone: store the quote before leaving, so an unsent Kakao message is not a lost inquiry.
+ let quoteLeadId='',quoteLeadKey='',quoteLeadSaved='';
+ async function saveQuoteLead(phone,text,status){
+  const key=phone+'\n'+text;
+  if(quoteLeadSaved===key)return true;
+  if(quoteLeadKey!==key){quoteLeadKey=key;quoteLeadId=crypto.randomUUID();}
+  status.textContent='견적을 접수하고 있습니다…';
+  try{
+   await window.meotLeadDb.save({requestId:quoteLeadId,name:'예상견적 요청',phone,consent:true,consentVersion:'20261020-v1',channel:'카카오톡',source:'홈페이지 예상견적',memo:text+'\n연락처: '+phone,page:location.href});
+   quoteLeadSaved=key;return true;
+  }catch(_){
+   status.textContent='번호 접수를 확인하지 못했습니다. 견적은 복사돼 있으니 카카오톡에 붙여넣고 전송해 주세요. ';
+   const a=document.createElement('a');a.href='https://pf.kakao.com/_BZeSX/chat';a.textContent='카카오톡 열기 →';status.append(a);return false;
+  }
+ }
  q('#copy-quote').addEventListener('click',()=>{
   const text=quoteText(),fallback=q('#quote-copy-fallback'),textarea=q('#quote-copy-text');
   if(!window.meotContactFlow?.copyAndOpen){
    fallback.hidden=false;textarea.value=text;textarea.focus();textarea.select();return;
   }
-  window.meotContactFlow.copyAndOpen({text,href:'https://pf.kakao.com/_BZeSX/chat',button:q('#copy-quote'),status:q('#quote-chat-status'),fallback,textarea});
+  const status=q('#quote-chat-status'),phone=q('#qkPhone').value.replace(/\D/g,'');
+  if(phone&&!/^0\d{9,10}$/.test(phone)){status.textContent='휴대폰 번호를 확인해 주세요. 번호 없이 진행하시려면 칸을 비워주세요.';q('#qkPhone').focus();return;}
+  if(phone&&!q('#qkPrivacy').checked){status.textContent='번호를 남기시려면 개인정보 수집·이용에 동의해 주세요.';q('#qkPrivacy').focus();return;}
+  window.meotContactFlow.copyAndOpen({text,href:'https://pf.kakao.com/_BZeSX/chat',button:q('#copy-quote'),status,fallback,textarea,before:phone?()=>saveQuoteLead(phone,text,status):null});
  });
  q('#menu-toggle').addEventListener('click',()=>{const expanded=q('#menu-toggle').getAttribute('aria-expanded')==='true';q('#menu-toggle').setAttribute('aria-expanded',String(!expanded));q('#menu-toggle').setAttribute('aria-label',expanded?'메뉴 열기':'메뉴 닫기');q('#mobile-nav').hidden=expanded;});
  qa('#mobile-nav a').forEach(a=>a.addEventListener('click',()=>{q('#mobile-nav').hidden=true;q('#menu-toggle').setAttribute('aria-expanded','false');q('#menu-toggle').setAttribute('aria-label','메뉴 열기');}));
