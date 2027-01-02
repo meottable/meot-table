@@ -241,6 +241,21 @@
  });
  let toastTimer;
  function toast(text){q('#toast').textContent=text;q('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>q('#toast').hidden=true,2800);}
+ function openQuoteChat(button){
+  window.meotContactFlow.copyAndOpen({text:quoteText(),href:'https://pf.kakao.com/_BZeSX/chat',button,status:q('#quote-chat-status'),fallback:q('#quote-copy-fallback'),textarea:q('#quote-copy-text')});
+ }
+ function syncQuoteButton(){
+  const byPhone=!!q('#qkPhone').value.trim();
+  q('#copy-quote').textContent=byPhone?'이 번호로 견적 접수하기':'견적 복사하고 카카오톡 열기 →';
+  q('#qkSteps').hidden=byPhone;
+ }
+ function showQuoteStep(step){
+  const done=step==='done';
+  q('#qkDone').hidden=!done;q('#qkForm').hidden=done;q('#copy-quote').hidden=done;q('#qkDirect').hidden=done;
+  q('#qkKakao').hidden=step==='form';syncQuoteButton();
+ }
+ q('#qkPhone').addEventListener('input',()=>{showQuoteStep('form');q('#quote-chat-status').textContent='';});
+ q('#qkKakao').addEventListener('click',()=>openQuoteChat(q('#qkKakao')));
  // Optional phone: store the quote before leaving, so an unsent Kakao message is not a lost inquiry.
  let quoteLeadId='',quoteLeadKey='',quoteLeadSaved='';
  async function saveQuoteLead(phone,text,status){
@@ -251,9 +266,7 @@
   try{
    await window.meotLeadDb.save({requestId:quoteLeadId,name:'예상견적 요청',phone,consent:true,consentVersion:'20261020-v1',channel:'카카오톡',source:'홈페이지 예상견적',memo:text+'\n연락처: '+phone,page:location.href});
    quoteLeadSaved=key;return true;
-  }catch(_){
-   status.textContent='번호 접수를 확인하지 못했습니다. 견적은 복사돼 있으니 카카오톡에 붙여넣고 전송해 주세요. ';
-   const a=document.createElement('a');a.href='https://pf.kakao.com/_BZeSX/chat';a.textContent='카카오톡 열기 →';status.append(a);return false;
+  }catch(_){return false;
   }
  }
  q('#copy-quote').addEventListener('click',()=>{
@@ -264,7 +277,12 @@
   const status=q('#quote-chat-status'),phone=q('#qkPhone').value.replace(/\D/g,'');
   if(phone&&!/^0\d{9,10}$/.test(phone)){status.textContent='휴대폰 번호를 확인해 주세요. 번호 없이 진행하시려면 칸을 비워주세요.';q('#qkPhone').focus();return;}
   if(phone&&!q('#qkPrivacy').checked){status.textContent='번호를 남기시려면 개인정보 수집·이용에 동의해 주세요.';q('#qkPrivacy').focus();return;}
-  window.meotContactFlow.copyAndOpen({text,href:'https://pf.kakao.com/_BZeSX/chat',button:q('#copy-quote'),status,fallback,textarea,before:phone?()=>saveQuoteLead(phone,text,status):null});
+  if(!phone){openQuoteChat(q('#copy-quote'));return;}
+  const button=q('#copy-quote');if(button.disabled)return;button.disabled=true;
+  saveQuoteLead(phone,text,status).then(saved=>{
+   if(saved){status.textContent='';showQuoteStep('done');q('#estimate-dialog').scrollTop=0;q('#qkDone').focus();return;}
+   showQuoteStep('failed');status.textContent='접수를 확인하지 못했습니다. 다시 누르시거나 카카오톡으로 보내주세요.';
+  }).finally(()=>{button.disabled=false;});
  });
  q('#menu-toggle').addEventListener('click',()=>{const expanded=q('#menu-toggle').getAttribute('aria-expanded')==='true';q('#menu-toggle').setAttribute('aria-expanded',String(!expanded));q('#menu-toggle').setAttribute('aria-label',expanded?'메뉴 열기':'메뉴 닫기');q('#mobile-nav').hidden=expanded;});
  qa('#mobile-nav a').forEach(a=>a.addEventListener('click',()=>{q('#mobile-nav').hidden=true;q('#menu-toggle').setAttribute('aria-expanded','false');q('#menu-toggle').setAttribute('aria-label','메뉴 열기');}));
@@ -311,6 +329,7 @@
   q('#estimate-summary').innerHTML=quoteSummary();
   q('#quote-chat-status').textContent='';
   q('#quote-copy-fallback').hidden=true;
+  showQuoteStep('form');
   openDialog('#estimate-dialog');
   q('#estimate-dialog').scrollTop=0;
   window.meotAnalytics?.track('quote_kakao_open');

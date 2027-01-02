@@ -33,7 +33,6 @@
         opts.textarea.focus();opts.textarea.select();return false;
       }
       opts.fallback.hidden=true;
-      if(opts.before&&!(await opts.before()))return false;
       opts.status.textContent='복사했습니다. 카카오 채팅창에 붙여넣고 전송해 주세요.';
       document.dispatchEvent(new CustomEvent('meot:kakao-open'));
       location.assign(url.href);return true;
